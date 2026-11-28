@@ -1,0 +1,201 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { BrandLogo, SocialIcon } from './Icons';
+
+export default function Footer({ onSelectService, handleNavClick }) {
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    setNewsletterSubscribed(true);
+    setNewsletterEmail('');
+    setTimeout(() => {
+      setNewsletterSubscribed(false);
+    }, 4500);
+  };
+
+  const aiSoftwareLinks = [
+    { label: 'AI Chatbots', service: 'Custom AI Chatbot & Agent' },
+    { label: 'AI Agents', service: 'Custom AI Chatbot & Agent' },
+    { label: 'Custom Web Apps', service: 'AI-Powered Web App / SaaS' },
+    { label: 'API Integrations', service: 'AI-Powered Web App / SaaS' },
+  ];
+
+  const growthCompanyLinks = [
+    { label: 'Technical SEO', service: 'Technical & AI SEO' },
+    { label: 'UI/UX Design', service: 'Custom Web App & UI/UX' },
+    { label: 'Case Studies', section: 'case-studies' },
+    { label: 'Contact', section: 'contact' },
+  ];
+
+  const socialLinks = [
+    { name: 'linkedin', label: 'LinkedIn' },
+    { name: 'github', label: 'GitHub' },
+    { name: 'twitter', label: 'X' },
+  ];
+
+  return (
+    <footer className="relative bg-[#FAF7F2] text-[#0B1F33] border-t border-[#173B57]/15 pt-14 sm:pt-16 lg:pt-20 pb-28 lg:pb-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 lg:pr-14 xl:pr-12">
+        {/* 4-Column Balanced Grid: Exactly as in user reference */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] lg:gap-8 xl:gap-12 items-start">
+          {/* Column 1: Brand Logo + Tagline + Social Icons */}
+          <div className="text-left space-y-4">
+            <a
+              href="#home"
+              onClick={(e) => handleNavClick?.(e, 'home')}
+              aria-label="Grit Digital Home"
+              className="inline-block cursor-pointer"
+            >
+              <BrandLogo darkText={true} />
+            </a>
+
+            <p className="text-sm text-[#334155] leading-relaxed max-w-sm">
+              Enterprise AI Engineering, Custom Software &amp; Technical SEO Studio — deploying custom AI agents, scalable full-stack web apps, and high-ROI SEO systems worldwide.
+            </p>
+
+            <div className="flex items-center gap-2.5 pt-1">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href="#contact"
+                  onClick={(e) => handleNavClick?.(e, 'contact')}
+                  aria-label={social.label}
+                  title={social.label}
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-[#0B1F33] shadow-2xs transition-all duration-200 hover:border-[#F97316] hover:bg-[#F97316] hover:text-white hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <SocialIcon platform={social.name} className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 2: AI & Software */}
+          <div className="text-left">
+            <p className="font-display text-[15px] font-bold text-[#0B1F33] tracking-tight">
+              AI &amp; Software
+            </p>
+            <div className="mt-1.5 mb-4 h-[2px] w-6 rounded-full bg-[#F97316]" />
+
+            <ul className="space-y-2.5 text-sm font-medium text-[#334155]">
+              {aiSoftwareLinks.map((item) => (
+                <li key={item.label}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectService?.(item.service)}
+                    className="inline-block text-left transition-colors duration-150 hover:text-[#F97316] cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Growth & Company */}
+          <div className="text-left">
+            <p className="font-display text-[15px] font-bold text-[#0B1F33] tracking-tight">
+              Growth &amp; Company
+            </p>
+            <div className="mt-1.5 mb-4 h-[2px] w-6 rounded-full bg-[#F97316]" />
+
+            <ul className="space-y-2.5 text-sm font-medium text-[#334155]">
+              {growthCompanyLinks.map((item) => (
+                <li key={item.label}>
+                  {item.service ? (
+                    <button
+                      type="button"
+                      onClick={() => onSelectService?.(item.service)}
+                      className="inline-block text-left transition-colors duration-150 hover:text-[#F97316] cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  ) : (
+                    <a
+                      href={`#${item.section}`}
+                      onClick={(e) => handleNavClick?.(e, item.section)}
+                      className="inline-block transition-colors duration-150 hover:text-[#F97316] cursor-pointer"
+                    >
+                      {item.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Newsletter */}
+          <div className="text-left space-y-3">
+            <div>
+              <p className="font-display text-[15px] font-bold text-[#0B1F33] tracking-tight">
+                Newsletter
+              </p>
+              <div className="mt-1.5 mb-3 h-[2px] w-6 rounded-full bg-[#F97316]" />
+              <p className="text-sm text-[#334155]">
+                Get weekly AI automation tips
+              </p>
+            </div>
+
+            <form onSubmit={handleNewsletterSubmit} className="space-y-3 pt-1">
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <input
+                  type="email"
+                  required
+                  aria-label="Work email for AI tips"
+                  placeholder="Enter your work email"
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-gray-200 bg-white pl-10 pr-3.5 text-sm text-[#0B1F33] placeholder:text-gray-400 shadow-2xs transition focus:border-[#F97316] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                />
+              </div>
+
+              <motion.button
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                type="submit"
+                className="w-full h-11 inline-flex items-center justify-center rounded-xl bg-[#F97316] hover:bg-[#EA580C] px-5 text-sm font-bold text-white shadow-md shadow-[#F97316]/25 transition-all duration-200 cursor-pointer"
+              >
+                {newsletterSubscribed ? '✓ Subscribed' : 'Subscribe'}
+              </motion.button>
+            </form>
+          </div>
+        </div>
+
+        {/* Clean Divider Line */}
+        <div className="mt-14 mb-7 border-t border-gray-200/70" />
+
+        {/* Bottom Utility Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-[13px] text-[#334155]">
+          <p className="font-bold text-[#0B1F33] text-center sm:text-left">
+            © 2026 Grit Digital. All Rights Reserved.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <Link to="/services" className="font-semibold hover:text-[#F97316] transition-colors">
+              Full Services Index
+            </Link>
+            <Link to="/blog" className="font-semibold hover:text-[#F97316] transition-colors">
+              AI &amp; Growth Blog
+            </Link>
+            <a
+              href="#home"
+              onClick={(e) => handleNavClick?.(e, 'home')}
+              className="font-bold text-[#F97316] hover:text-[#EA580C] transition-colors"
+            >
+              Back to Top ↑
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

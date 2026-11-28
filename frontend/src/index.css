@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-bg: #F5F0E6;
+    --brand-bg-soft: #FAF7F2;
+    --brand-navy: #0B1F33;
+    --brand-secondary: #173B57;
+    --brand-card: #FFFFFF;
+    --brand-border: rgba(23, 59, 87, 0.15);
+    --brand-orange: #F97316;
+    --brand-orange-hover: #EA580C;
+    --brand-text-primary: #0B1F33;
+    --brand-text-secondary: #173B57;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F5F0E6;
+    color: #0B1F33;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #F5F0E6;
+    color: #0B1F33;
+  }
+
+  ::selection {
+    background-color: #F97316;
+    color: #FFFFFF;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Luminous Warm Cream Hero Surface (#F5F0E6 / #FAF7F2) */
+.bg-hero-light {
+  background:
+    radial-gradient(ellipse 70% 60% at 12% 10%, rgba(249, 115, 22, 0.08) 0%, rgba(245, 240, 230, 0.6) 50%, transparent 80%),
+    radial-gradient(ellipse 55% 48% at 88% 12%, rgba(23, 59, 87, 0.06) 0%, transparent 65%),
+    linear-gradient(180deg, #F5F0E6 0%, #FFFFFF 55%, #F5F0E6 100%);
+}
+
+/* Subtle Architectural Grid Pattern */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 59, 87, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 59, 87, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Smooth Editorial Sheen for Detailed Capabilities Rows */
+@keyframes serviceWhiteSweep {
+  0% {
+    transform: translateX(-130%) skewX(-14deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(340%) skewX(-14deg);
+    opacity: 0;
+  }
+}
+
+.service-row-card .service-white-sweep {
+  opacity: 0;
+  transform: translateX(-130%) skewX(-14deg);
+}
+
+.service-row-card:hover .service-white-sweep {
+  animation: serviceWhiteSweep 1.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Hide scrollbars on horizontal mobile swipe rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
