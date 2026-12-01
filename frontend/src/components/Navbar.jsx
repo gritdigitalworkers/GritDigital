@@ -4,6 +4,68 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { NAV_LINKS, CORE_SERVICES_BENTO } from '../data/agencyData';
 import { AI_SERVICES_SECTION } from '../data/servicesData';
 import { BrandLogo, DynamicIcon } from './Icons';
+import { useTheme } from '../context/ThemeContext';
+
+function ThemeToggleButton({ isDark, toggleTheme, className = '' }) {
+  return (
+    <motion.button
+      type="button"
+      onClick={toggleTheme}
+      whileTap={{ scale: 0.92 }}
+      aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+      title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+      className={`relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#173B57]/18 dark:border-white/15 bg-white/90 dark:bg-[#0D2238]/90 text-[#0B1F33] dark:text-[#FDBA74] shadow-xs transition-all duration-200 hover:border-[#F97316] hover:text-[#F97316] dark:hover:border-[#F97316] dark:hover:text-[#F97316] cursor-pointer ${className}`}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        {isDark ? (
+          <motion.svg
+            key="sun-icon"
+            initial={{ rotate: -65, scale: 0.6, opacity: 0 }}
+            animate={{ rotate: 0, scale: 1, opacity: 1 }}
+            exit={{ rotate: 65, scale: 0.6, opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="h-[18px] w-[18px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </motion.svg>
+        ) : (
+          <motion.svg
+            key="moon-icon"
+            initial={{ rotate: 65, scale: 0.6, opacity: 0 }}
+            animate={{ rotate: 0, scale: 1, opacity: 1 }}
+            exit={{ rotate: -65, scale: 0.6, opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="h-[17px] w-[17px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </motion.svg>
+        )}
+      </AnimatePresence>
+    </motion.button>
+  );
+}
 
 const DROPDOWN_PILLARS = [
   {
@@ -47,6 +109,7 @@ export default function Navbar({
   onSelectServiceItem,
 }) {
   const navigate = useNavigate();
+  const { isDark, toggleTheme } = useTheme();
   const [aiDropdownOpen, setAiDropdownOpen] = useState(false);
   const [mobileAiOpen, setMobileAiOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -116,7 +179,7 @@ export default function Navbar({
     <header
       className={`fixed top-0 left-0 right-0 z-50 border-0 transition-[background-color,padding,box-shadow] duration-300 ${
         isScrolled || mobileMenuOpen || aiDropdownOpen
-          ? 'bg-[#F5F0E6]/95 backdrop-blur-xl border-b border-[#173B57]/15 py-3 lg:py-3.5 shadow-[0_4px_24px_-6px_rgba(11,31,51,0.08)]'
+          ? 'bg-[#F5F0E6]/95 dark:bg-[#071422]/92 backdrop-blur-xl border-b border-[#173B57]/15 dark:border-white/10 py-3 lg:py-3.5 shadow-[0_4px_24px_-6px_rgba(11,31,51,0.08)] dark:shadow-[0_4px_28px_-6px_rgba(0,0,0,0.45)]'
           : 'bg-transparent py-4 lg:py-5 shadow-none'
       }`}
     >
@@ -163,7 +226,7 @@ export default function Navbar({
                     className={`group relative inline-flex items-center gap-1 py-2 font-display text-[15px] font-semibold tracking-tight transition-colors duration-200 cursor-pointer focus:outline-none ${
                       isHighlighted
                         ? 'text-[#F97316]'
-                        : 'text-[#0B1F33] hover:text-[#F97316]'
+                        : 'text-[#0B1F33] dark:text-slate-100 hover:text-[#F97316] dark:hover:text-[#F97316]'
                     }`}
                   >
                     <span className="relative inline-flex items-center gap-1.5 pb-1">
@@ -214,13 +277,13 @@ export default function Navbar({
                         transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                         className="absolute -left-24 top-full pt-3 w-[720px] xl:w-[760px] z-50"
                       >
-                        <div className="relative rounded-2xl border border-[#173B57]/15 bg-white shadow-[0_22px_50px_-12px_rgba(11,31,51,0.14),0_2px_8px_rgba(249,115,22,0.06)]">
+                        <div className="relative rounded-2xl border border-[#173B57]/15 dark:border-white/12 bg-white dark:bg-[#0B1E32] shadow-[0_22px_50px_-12px_rgba(11,31,51,0.14),0_2px_8px_rgba(249,115,22,0.06)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)]">
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute -top-[6px] left-[138px] h-3 w-3 rotate-45 rounded-tl-[2px] border-l border-t border-[#173B57]/15 bg-white"
+                            className="pointer-events-none absolute -top-[6px] left-[138px] h-3 w-3 rotate-45 rounded-tl-[2px] border-l border-t border-[#173B57]/15 dark:border-white/12 bg-white dark:bg-[#0B1E32]"
                           />
 
-                          <div className="relative z-10 grid grid-cols-3 divide-x divide-[#173B57]/10 p-4 xl:p-5">
+                          <div className="relative z-10 grid grid-cols-3 divide-x divide-[#173B57]/10 dark:divide-white/10 p-4 xl:p-5">
                             {DROPDOWN_PILLARS.map((pillar, colIdx) => (
                               <div
                                 key={pillar.heading}
@@ -243,14 +306,14 @@ export default function Navbar({
                                         key={item.id}
                                         type="button"
                                         onClick={() => handleChooseItem(item, Boolean(pillar.isAiGroup))}
-                                        className="group/item flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-150 hover:bg-[#F5F0E6] cursor-pointer"
+                                        className="group/item flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-150 hover:bg-[#F5F0E6] dark:hover:bg-white/[0.06] cursor-pointer"
                                       >
-                                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#173B57]/15 bg-[#FAF7F2] text-[#F97316] transition-all duration-200 group-hover/item:border-[#F97316] group-hover/item:bg-[#F97316] group-hover/item:text-white">
+                                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#173B57]/15 dark:border-white/12 bg-[#FAF7F2] dark:bg-[#112A45] text-[#F97316] transition-all duration-200 group-hover/item:border-[#F97316] group-hover/item:bg-[#F97316] group-hover/item:text-white">
                                           <DynamicIcon name={item.icon || entry.icon} className="h-4 w-4" />
                                         </span>
                                         <span className="min-w-0 flex-1">
                                           <span className="flex items-center justify-between gap-1">
-                                            <span className="font-display text-[13px] font-bold leading-snug text-[#0B1F33] transition-colors group-hover/item:text-[#F97316]">
+                                            <span className="font-display text-[13px] font-bold leading-snug text-[#0B1F33] dark:text-white transition-colors group-hover/item:text-[#F97316]">
                                               {item.title}
                                             </span>
                                             <span
@@ -260,7 +323,7 @@ export default function Navbar({
                                               →
                                             </span>
                                           </span>
-                                          <span className="mt-0.5 block text-[11.5px] leading-snug text-[#173B57]/80">
+                                          <span className="mt-0.5 block text-[11.5px] leading-snug text-[#173B57]/80 dark:text-slate-300">
                                             {item.summary}
                                           </span>
                                         </span>
@@ -272,9 +335,9 @@ export default function Navbar({
                             ))}
                           </div>
 
-                          <div className="flex items-center justify-between gap-4 rounded-b-2xl border-t border-[#173B57]/10 bg-[#FAF7F2] px-5 py-3">
-                            <span className="text-xs font-medium text-[#173B57]">
-                              <strong className="font-semibold text-[#0B1F33]">AI-First Studio</strong> · Full-Stack Engineering &amp; SEO
+                          <div className="flex items-center justify-between gap-4 rounded-b-2xl border-t border-[#173B57]/10 dark:border-white/10 bg-[#FAF7F2] dark:bg-[#081726] px-5 py-3">
+                            <span className="text-xs font-medium text-[#173B57] dark:text-slate-300">
+                              <strong className="font-semibold text-[#0B1F33] dark:text-white">AI-First Studio</strong> · Full-Stack Engineering &amp; SEO
                             </span>
 
                             <div className="flex items-center gap-4 shrink-0">
@@ -318,7 +381,7 @@ export default function Navbar({
                 className={`group relative py-2 font-display text-[15px] font-semibold tracking-tight transition-colors duration-200 cursor-pointer ${
                   isActive
                     ? 'text-[#F97316]'
-                    : 'text-[#0B1F33] hover:text-[#F97316]'
+                    : 'text-[#0B1F33] dark:text-slate-100 hover:text-[#F97316] dark:hover:text-[#F97316]'
                 }`}
               >
                 <span className="relative inline-block pb-1">
@@ -348,8 +411,9 @@ export default function Navbar({
           })}
         </nav>
 
-        {/* Right CTA Button: Book Free AI Audit (Vibrant Tech Gradient / Orange Accent) */}
-        <div className="hidden lg:flex items-center">
+        {/* Right Actions: Dark Mode Toggle + Book Free AI Audit */}
+        <div className="hidden lg:flex items-center gap-3">
+          <ThemeToggleButton isDark={isDark} toggleTheme={toggleTheme} />
           <motion.a
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -359,7 +423,7 @@ export default function Navbar({
               handleNavClick(e, 'contact');
             }}
             className={`group inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] hover:bg-[#EA580C] px-6 py-2.5 font-display text-[14.5px] font-bold text-white shadow-lg shadow-[#F97316]/25 transition-colors duration-200 cursor-pointer ${
-              activeSection === 'contact' ? 'ring-2 ring-[#F97316] ring-offset-2 ring-offset-white' : ''
+              activeSection === 'contact' ? 'ring-2 ring-[#F97316] ring-offset-2 ring-offset-white dark:ring-offset-[#071422]' : ''
             }`}
           >
             <span>Book Free AI Audit</span>
@@ -369,6 +433,7 @@ export default function Navbar({
 
         {/* Mobile Right Actions */}
         <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggleButton isDark={isDark} toggleTheme={toggleTheme} className="h-9 w-9" />
           <a
             href="#contact"
             onClick={(e) => {
@@ -385,7 +450,7 @@ export default function Navbar({
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
-            className="inline-flex items-center justify-center rounded-xl border border-[#173B57]/15 bg-white p-2 text-[#0B1F33] shadow-xs transition hover:bg-[#FAF7F2] active:scale-95 cursor-pointer"
+            className="inline-flex items-center justify-center rounded-xl border border-[#173B57]/15 dark:border-white/15 bg-white dark:bg-[#0D2238] p-2 text-[#0B1F33] dark:text-white shadow-xs transition hover:bg-[#FAF7F2] dark:hover:bg-[#14304D] active:scale-95 cursor-pointer"
           >
             {mobileMenuOpen ? (
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -403,13 +468,13 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Mobile Drawer (Clean Cream & White) */}
+      {/* Mobile Drawer (Adapts to Light & Dark Theme) */}
       <div
         className={`lg:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
           mobileMenuOpen
-            ? 'max-h-[82vh] overflow-y-auto opacity-100 shadow-[0_18px_36px_-12px_rgba(11,31,51,0.12)]'
+            ? 'max-h-[82vh] overflow-y-auto opacity-100 shadow-[0_18px_36px_-12px_rgba(11,31,51,0.12)] dark:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)]'
             : 'max-h-0 opacity-0'
-        } bg-[#F5F0E6]/98 backdrop-blur-2xl border-b border-[#173B57]/15`}
+        } bg-[#F5F0E6]/98 dark:bg-[#071422]/98 backdrop-blur-2xl border-b border-[#173B57]/15 dark:border-white/10`}
       >
         <div className="space-y-1.5 px-4 pt-3 pb-5">
           {NAV_LINKS.map((link, idx) => {
@@ -426,8 +491,8 @@ export default function Navbar({
                     aria-expanded={mobileAiOpen}
                     className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition cursor-pointer ${
                       isActive || mobileAiOpen
-                        ? 'text-[#F97316] bg-white font-semibold shadow-xs'
-                        : 'text-[#0B1F33] hover:bg-white/60'
+                        ? 'text-[#F97316] bg-white dark:bg-[#0F263E] font-semibold shadow-xs'
+                        : 'text-[#0B1F33] dark:text-slate-100 hover:bg-white/60 dark:hover:bg-white/[0.06]'
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -458,7 +523,7 @@ export default function Navbar({
                         transition={{ duration: 0.22, ease: 'easeOut' }}
                         className="overflow-hidden"
                       >
-                        <div className="ml-6 mt-1.5 mb-2 border-l-2 border-[#173B57]/15 pl-3 space-y-3 py-1">
+                        <div className="ml-6 mt-1.5 mb-2 border-l-2 border-[#173B57]/15 dark:border-white/15 pl-3 space-y-3 py-1">
                           {DROPDOWN_PILLARS.map((pillar) => (
                             <div key={pillar.heading}>
                               <span className="block px-2 pb-1 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#F97316]">
@@ -470,12 +535,12 @@ export default function Navbar({
                                     key={item.id}
                                     type="button"
                                     onClick={() => handleChooseItem(item, Boolean(pillar.isAiGroup))}
-                                    className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition hover:bg-white cursor-pointer"
+                                    className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition hover:bg-white dark:hover:bg-white/[0.06] cursor-pointer"
                                   >
-                                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#173B57]/15 bg-white text-[#F97316]">
+                                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#173B57]/15 dark:border-white/12 bg-white dark:bg-[#0F263E] text-[#F97316]">
                                       <DynamicIcon name={item.icon} className="h-3.5 w-3.5" />
                                     </span>
-                                    <span className="font-display text-[13px] font-semibold text-[#0B1F33] truncate">
+                                    <span className="font-display text-[13px] font-semibold text-[#0B1F33] dark:text-slate-100 truncate">
                                       {item.title}
                                     </span>
                                   </button>
@@ -514,8 +579,8 @@ export default function Navbar({
                 }}
                 className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition ${
                   isActive
-                    ? 'text-[#F97316] bg-white font-semibold shadow-xs'
-                    : 'text-[#0B1F33] hover:bg-white/60'
+                    ? 'text-[#F97316] bg-white dark:bg-[#0F263E] font-semibold shadow-xs'
+                    : 'text-[#0B1F33] dark:text-slate-100 hover:bg-white/60 dark:hover:bg-white/[0.06]'
                 }`}
               >
                 <span className="flex items-center gap-3">

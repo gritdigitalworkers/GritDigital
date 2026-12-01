@@ -173,7 +173,7 @@ export default function ServicesSection({ onSelectService, highlightedServiceId 
   return (
     <section
       id="ai-solutions"
-      className="relative scroll-mt-16 py-12 sm:py-20 lg:py-28 bg-[#F5F0E6] text-[#0B1F33] border-t border-[#173B57]/15"
+      className="relative scroll-mt-16 py-12 sm:py-20 lg:py-28 bg-[#F5F0E6] dark:bg-[#06111D] text-[#0B1F33] dark:text-slate-100 border-t border-[#173B57]/15 dark:border-white/10 transition-colors duration-300"
     >
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -185,11 +185,11 @@ export default function ServicesSection({ onSelectService, highlightedServiceId 
             <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
             <span>OUR CORE EXPERTISE</span>
           </div>
-          <h2 className="font-display text-[1.85rem] leading-[1.14] font-extrabold text-[#0B1F33] sm:text-4xl lg:text-5xl">
+          <h2 className="font-display text-[1.85rem] leading-[1.14] font-extrabold text-[#0B1F33] dark:text-white sm:text-4xl lg:text-5xl">
             AI Solutions First.{' '}
             <span className="text-[#F97316]">Full-Stack Growth Below.</span>
           </h2>
-          <p className="text-[13.5px] sm:text-base lg:text-lg text-[#173B57] leading-relaxed max-w-2xl mx-auto">
+          <p className="text-[13.5px] sm:text-base lg:text-lg text-[#173B57] dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
             We combine cutting-edge artificial intelligence with rock-solid software engineering and organic search dominance.
           </p>
         </motion.div>
@@ -200,7 +200,7 @@ export default function ServicesSection({ onSelectService, highlightedServiceId 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-8 sm:mt-14 overflow-hidden rounded-2xl sm:rounded-[2rem] border border-[#173B57]/45 bg-[#0B1F33] p-3.5 sm:p-8 lg:p-10 text-white shadow-[0_32px_80px_-24px_rgba(11,31,51,0.42)]"
+          className="relative mt-8 sm:mt-14 overflow-hidden rounded-2xl sm:rounded-[2rem] border border-[#173B57]/45 dark:border-white/12 bg-[#0B1F33] dark:bg-[#0A1A2C] p-3.5 sm:p-8 lg:p-10 text-white shadow-[0_32px_80px_-24px_rgba(11,31,51,0.42)] dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.65)]"
         >
           {/* Architectural Background Grid & Ambient Glows */}
           <div

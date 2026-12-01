@@ -38,9 +38,9 @@ export default function Footer({ onSelectService, handleNavClick }) {
   ];
 
   return (
-    <footer className="relative bg-[#FAF7F2] text-[#0B1F33] border-t border-[#173B57]/15 pt-14 sm:pt-16 lg:pt-20 pb-28 lg:pb-12">
+    <footer className="relative bg-[#FAF7F2] dark:bg-[#050E18] text-[#0B1F33] dark:text-slate-100 border-t border-[#173B57]/15 dark:border-white/10 pt-14 sm:pt-16 lg:pt-20 pb-28 lg:pb-12 transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 lg:pr-14 xl:pr-12">
-        {/* 4-Column Balanced Grid: Exactly as in user reference */}
+        {/* 4-Column Balanced Grid */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] lg:gap-8 xl:gap-12 items-start">
           {/* Column 1: Brand Logo + Tagline + Social Icons */}
           <div className="text-left space-y-4">
@@ -53,7 +53,7 @@ export default function Footer({ onSelectService, handleNavClick }) {
               <BrandLogo darkText={true} />
             </a>
 
-            <p className="text-sm text-[#334155] leading-relaxed max-w-sm">
+            <p className="text-sm text-[#334155] dark:text-slate-300 leading-relaxed max-w-sm">
               Enterprise AI Engineering, Custom Software &amp; Technical SEO Studio — deploying custom AI agents, scalable full-stack web apps, and high-ROI SEO systems worldwide.
             </p>
 
@@ -65,7 +65,7 @@ export default function Footer({ onSelectService, handleNavClick }) {
                   onClick={(e) => handleNavClick?.(e, 'contact')}
                   aria-label={social.label}
                   title={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-[#0B1F33] shadow-2xs transition-all duration-200 hover:border-[#F97316] hover:bg-[#F97316] hover:text-white hover:-translate-y-0.5 cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 dark:border-white/12 bg-white dark:bg-[#0D2136] text-[#0B1F33] dark:text-slate-100 shadow-2xs transition-all duration-200 hover:border-[#F97316] hover:bg-[#F97316] hover:text-white hover:-translate-y-0.5 cursor-pointer"
                 >
                   <SocialIcon platform={social.name} className="h-4 w-4" />
                 </a>
@@ -75,12 +75,12 @@ export default function Footer({ onSelectService, handleNavClick }) {
 
           {/* Column 2: AI & Software */}
           <div className="text-left">
-            <p className="font-display text-[15px] font-bold text-[#0B1F33] tracking-tight">
+            <p className="font-display text-[15px] font-bold text-[#0B1F33] dark:text-white tracking-tight">
               AI &amp; Software
             </p>
             <div className="mt-1.5 mb-4 h-[2px] w-6 rounded-full bg-[#F97316]" />
 
-            <ul className="space-y-2.5 text-sm font-medium text-[#334155]">
+            <ul className="space-y-2.5 text-sm font-medium text-[#334155] dark:text-slate-300">
               {aiSoftwareLinks.map((item) => (
                 <li key={item.label}>
                   <button
@@ -97,12 +97,12 @@ export default function Footer({ onSelectService, handleNavClick }) {
 
           {/* Column 3: Growth & Company */}
           <div className="text-left">
-            <p className="font-display text-[15px] font-bold text-[#0B1F33] tracking-tight">
+            <p className="font-display text-[15px] font-bold text-[#0B1F33] dark:text-white tracking-tight">
               Growth &amp; Company
             </p>
             <div className="mt-1.5 mb-4 h-[2px] w-6 rounded-full bg-[#F97316]" />
 
-            <ul className="space-y-2.5 text-sm font-medium text-[#334155]">
+            <ul className="space-y-2.5 text-sm font-medium text-[#334155] dark:text-slate-300">
               {growthCompanyLinks.map((item) => (
                 <li key={item.label}>
                   {item.service ? (
@@ -130,11 +130,11 @@ export default function Footer({ onSelectService, handleNavClick }) {
           {/* Column 4: Newsletter */}
           <div className="text-left space-y-3">
             <div>
-              <p className="font-display text-[15px] font-bold text-[#0B1F33] tracking-tight">
+              <p className="font-display text-[15px] font-bold text-[#0B1F33] dark:text-white tracking-tight">
                 Newsletter
               </p>
               <div className="mt-1.5 mb-3 h-[2px] w-6 rounded-full bg-[#F97316]" />
-              <p className="text-sm text-[#334155]">
+              <p className="text-sm text-[#334155] dark:text-slate-300">
                 Get weekly AI automation tips
               </p>
             </div>
@@ -154,7 +154,7 @@ export default function Footer({ onSelectService, handleNavClick }) {
                   placeholder="Enter your work email"
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-gray-200 bg-white pl-10 pr-3.5 text-sm text-[#0B1F33] placeholder:text-gray-400 shadow-2xs transition focus:border-[#F97316] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                  className="h-11 w-full rounded-xl border border-gray-200 dark:border-white/12 bg-white dark:bg-[#0D2136] pl-10 pr-3.5 text-sm text-[#0B1F33] dark:text-white placeholder:text-gray-400 dark:placeholder:text-slate-400 shadow-2xs transition focus:border-[#F97316] focus:bg-white dark:focus:bg-[#112A45] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                 />
               </div>
 
@@ -171,11 +171,11 @@ export default function Footer({ onSelectService, handleNavClick }) {
         </div>
 
         {/* Clean Divider Line */}
-        <div className="mt-14 mb-7 border-t border-gray-200/70" />
+        <div className="mt-14 mb-7 border-t border-gray-200/70 dark:border-white/10" />
 
         {/* Bottom Utility Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-[13px] text-[#334155]">
-          <p className="font-bold text-[#0B1F33] text-center sm:text-left">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-[13px] text-[#334155] dark:text-slate-300">
+          <p className="font-bold text-[#0B1F33] dark:text-white text-center sm:text-left">
             © 2026 Grit Digital. All Rights Reserved.
           </p>
 

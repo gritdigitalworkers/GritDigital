@@ -489,7 +489,7 @@ export default function ProcessSection() {
     <section
       ref={sectionRef}
       id="process"
-      className="relative scroll-mt-16 py-16 sm:py-24 lg:py-28 bg-[#FAF7F2] text-[#0B1F33] border-t border-[#173B57]/15 overflow-hidden"
+      className="relative scroll-mt-16 py-16 sm:py-24 lg:py-28 bg-[#FAF7F2] dark:bg-[#081523] text-[#0B1F33] dark:text-slate-100 border-t border-[#173B57]/15 dark:border-white/10 overflow-hidden transition-colors duration-300"
     >
       {/* Subtle Architectural Grid Backdrop */}
       <div
@@ -507,18 +507,18 @@ export default function ProcessSection() {
             <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
             <span>4-STEP ENGINEERING PROCESS</span>
           </div>
-          <h2 className="font-display text-[1.9rem] leading-[1.15] font-extrabold text-[#0B1F33] sm:text-4xl lg:text-5xl">
+          <h2 className="font-display text-[1.9rem] leading-[1.15] font-extrabold text-[#0B1F33] dark:text-white sm:text-4xl lg:text-5xl">
             How We Turn Ideas Into{' '}
             <span className="text-[#F97316]">Scalable Systems</span>
           </h2>
-          <p className="text-sm sm:text-base lg:text-lg text-[#173B57] leading-relaxed">
+          <p className="text-sm sm:text-base lg:text-lg text-[#173B57] dark:text-slate-300 leading-relaxed">
             A disciplined four-stage engineering cadence from AI audit and architecture to zero-downtime deployment.
           </p>
         </motion.div>
 
         {/* ============================================================
             DESKTOP (lg+): FLUID HORIZONTAL EXPANDING KINETIC DECK
-            3 Crisp White Architectural Blades + 1 Expanded Deep Navy Stage
+            3 Crisp Architectural Blades + 1 Expanded Deep Navy Stage
            ============================================================ */}
         <div
           onMouseEnter={() => setIsHoveringDeck(true)}
@@ -545,7 +545,7 @@ export default function ProcessSection() {
                 className={`group relative overflow-hidden rounded-3xl border cursor-pointer transition-colors duration-500 ${
                   isActive
                     ? 'bg-[#0B1F33] border-[#F97316]/60 text-white shadow-[0_30px_70px_-20px_rgba(11,31,51,0.45)]'
-                    : 'bg-white border-[#173B57]/15 text-[#0B1F33] hover:border-[#F97316]/50 hover:shadow-[0_18px_40px_-18px_rgba(249,115,22,0.22)]'
+                    : 'bg-white dark:bg-[#0D2136] border-[#173B57]/15 dark:border-white/12 text-[#0B1F33] dark:text-slate-100 hover:border-[#F97316]/50 hover:shadow-[0_18px_40px_-18px_rgba(249,115,22,0.22)]'
                 }`}
               >
                 {/* EXPANDED DEEP NAVY STAGE VIEW */}
@@ -692,10 +692,10 @@ export default function ProcessSection() {
                       transition={{ duration: 0.25 }}
                       className="relative h-full w-full p-5 xl:p-6 flex flex-col justify-between overflow-hidden"
                     >
-                      {/* Off-White Hover Sheen */}
+                      {/* Off-White / Soft Sheen */}
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#FAF7F2]/90 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#FAF7F2]/90 dark:via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
                       />
 
                       {/* Top Badge + Step Label */}
@@ -704,7 +704,7 @@ export default function ProcessSection() {
                           <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F97316] to-[#EA580C] font-display text-sm font-extrabold text-white shadow-md shadow-[#F97316]/25 transition-transform duration-300 group-hover:scale-110">
                             {item.step}
                           </span>
-                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#173B57]/60">
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#173B57]/60 dark:text-slate-400">
                             0{idx + 1}/04
                           </span>
                         </div>
@@ -713,7 +713,7 @@ export default function ProcessSection() {
                           <span className="block font-mono text-[9.5px] font-bold uppercase tracking-[0.15em] text-[#F97316]">
                             {detail.phase.split(' · ')[1]}
                           </span>
-                          <h3 className="font-display text-base xl:text-[17px] font-extrabold leading-snug text-[#0B1F33] transition-colors group-hover:text-[#F97316]">
+                          <h3 className="font-display text-base xl:text-[17px] font-extrabold leading-snug text-[#0B1F33] dark:text-white transition-colors group-hover:text-[#F97316]">
                             {item.title}
                           </h3>
                         </div>
@@ -722,19 +722,19 @@ export default function ProcessSection() {
                       {/* Giant Architectural Watermark Numeral */}
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none select-none font-display text-[5.5rem] xl:text-[6.5rem] leading-none font-black tracking-tighter text-[#0B1F33]/[0.045] transition-all duration-300 group-hover:text-[#F97316]/[0.11] group-hover:-translate-y-1.5"
+                        className="pointer-events-none select-none font-display text-[5.5rem] xl:text-[6.5rem] leading-none font-black tracking-tighter text-[#0B1F33]/[0.045] dark:text-white/[0.06] transition-all duration-300 group-hover:text-[#F97316]/[0.11] group-hover:-translate-y-1.5"
                       >
                         {item.step}
                       </span>
 
                       {/* Bottom Expand Cue */}
-                      <div className="relative z-10 pt-3 border-t border-[#173B57]/12 flex items-center justify-between">
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#173B57]/70 group-hover:text-[#0B1F33]">
+                      <div className="relative z-10 pt-3 border-t border-[#173B57]/12 dark:border-white/10 flex items-center justify-between">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#173B57]/70 dark:text-slate-300 group-hover:text-[#0B1F33] dark:group-hover:text-white">
                           Explore
                         </span>
                         <span
                           aria-hidden="true"
-                          className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FAF7F2] text-xs font-bold text-[#F97316] transition-all duration-300 group-hover:bg-[#F97316] group-hover:text-white group-hover:translate-x-0.5"
+                          className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FAF7F2] dark:bg-white/10 text-xs font-bold text-[#F97316] transition-all duration-300 group-hover:bg-[#F97316] group-hover:text-white group-hover:translate-x-0.5"
                         >
                           →
                         </span>
@@ -763,7 +763,7 @@ export default function ProcessSection() {
                 className={`relative overflow-hidden rounded-2xl border cursor-pointer transition-colors duration-300 ${
                   isActive
                     ? 'bg-[#0B1F33] border-[#F97316]/60 text-white shadow-xl'
-                    : 'bg-white border-[#173B57]/15 text-[#0B1F33]'
+                    : 'bg-white dark:bg-[#0D2136] border-[#173B57]/15 dark:border-white/12 text-[#0B1F33] dark:text-slate-100'
                 }`}
               >
                 <div className="p-5 flex items-center justify-between gap-3">
@@ -777,7 +777,7 @@ export default function ProcessSection() {
                       </span>
                       <h3
                         className={`font-display text-base sm:text-lg font-extrabold truncate ${
-                          isActive ? 'text-white' : 'text-[#0B1F33]'
+                          isActive ? 'text-white' : 'text-[#0B1F33] dark:text-white'
                         }`}
                       >
                         {item.title}
@@ -791,7 +791,7 @@ export default function ProcessSection() {
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                       isActive
                         ? 'bg-[#F97316] text-white'
-                        : 'bg-[#FAF7F2] text-[#0B1F33]'
+                        : 'bg-[#FAF7F2] dark:bg-white/10 text-[#0B1F33] dark:text-white'
                     }`}
                   >
                     →
@@ -842,7 +842,7 @@ export default function ProcessSection() {
         {/* ============================================================
             KINETIC BOTTOM STAGE RAIL (Interactive Step Switcher + Play/Pause)
            ============================================================ */}
-        <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#173B57]/15 bg-white/90 px-4 py-3 sm:px-6 shadow-xs backdrop-blur-sm">
+        <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#173B57]/15 dark:border-white/12 bg-white/90 dark:bg-[#0D2136]/95 px-4 py-3 sm:px-6 shadow-xs backdrop-blur-sm">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {PROCESS_STEPS.map((s, idx) => {
               const selected = activeIndex === idx;
@@ -854,19 +854,19 @@ export default function ProcessSection() {
                   className={`relative inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                     selected
                       ? 'text-white'
-                      : 'text-[#173B57] hover:text-[#0B1F33]'
+                      : 'text-[#173B57] dark:text-slate-300 hover:text-[#0B1F33] dark:hover:text-white'
                   }`}
                 >
                   {selected && (
                     <motion.span
                       layoutId="processRailActiveBg"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-[#0B1F33] shadow-sm"
+                      className="absolute inset-0 rounded-xl bg-[#0B1F33] dark:bg-[#F97316] shadow-sm"
                     />
                   )}
                   <span
                     className={`relative z-10 font-mono text-[10.5px] font-extrabold ${
-                      selected ? 'text-[#F97316]' : 'text-[#F97316]/80'
+                      selected ? 'text-[#F97316] dark:text-white' : 'text-[#F97316]/80'
                     }`}
                   >
                     {s.step}
@@ -882,7 +882,7 @@ export default function ProcessSection() {
           <button
             type="button"
             onClick={() => setIsUserPaused((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#173B57]/15 bg-[#FAF7F2] px-3.5 py-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0B1F33] transition hover:border-[#F97316] hover:text-[#F97316] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#173B57]/15 dark:border-white/12 bg-[#FAF7F2] dark:bg-white/[0.06] px-3.5 py-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0B1F33] dark:text-slate-100 transition hover:border-[#F97316] hover:text-[#F97316] cursor-pointer"
           >
             <span
               className={`h-2 w-2 rounded-full ${

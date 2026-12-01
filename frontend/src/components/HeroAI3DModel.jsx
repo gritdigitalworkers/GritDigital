@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
+import { useTheme } from '../context/ThemeContext';
 
 // Generate Fibonacci sphere points for uniform 3D sphere distribution
 const POINT_COUNT = 72;
@@ -42,6 +43,12 @@ export default function HeroAI3DModel() {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const { isDark } = useTheme();
+  const isDarkRef = useRef(isDark);
+
+  useEffect(() => {
+    isDarkRef.current = isDark;
+  }, [isDark]);
 
   // Rotation physics state
   const stateRef = useRef({
@@ -224,6 +231,7 @@ export default function HeroAI3DModel() {
         ring2Points.push(p);
       }
 
+      const dark = isDarkRef.current;
       // Draw Ring Back Segments
       ctx.lineWidth = 1.1;
       for (let i = 0; i < ring1Points.length - 1; i++) {
@@ -233,7 +241,9 @@ export default function HeroAI3DModel() {
           ctx.beginPath();
           ctx.moveTo(p1.px, p1.py);
           ctx.lineTo(p2.px, p2.py);
-          ctx.strokeStyle = 'rgba(249, 115, 22, 0.12)';
+          ctx.strokeStyle = dark
+            ? 'rgba(249, 115, 22, 0.22)'
+            : 'rgba(249, 115, 22, 0.12)';
           ctx.stroke();
         }
       }
@@ -245,7 +255,9 @@ export default function HeroAI3DModel() {
           ctx.beginPath();
           ctx.moveTo(p1.px, p1.py);
           ctx.lineTo(p2.px, p2.py);
-          ctx.strokeStyle = 'rgba(23, 59, 87, 0.14)';
+          ctx.strokeStyle = dark
+            ? 'rgba(148, 197, 255, 0.22)'
+            : 'rgba(23, 59, 87, 0.14)';
           ctx.stroke();
         }
       }
@@ -257,11 +269,13 @@ export default function HeroAI3DModel() {
         const b = projected[j];
         const avgZ = (a.pz + b.pz) / 2;
         if (avgZ < 0) {
-          const alpha = Math.max(0.04, 0.22 * (1 + avgZ));
+          const alpha = Math.max(0.05, (dark ? 0.3 : 0.22) * (1 + avgZ));
           ctx.beginPath();
           ctx.moveTo(a.px, a.py);
           ctx.lineTo(b.px, b.py);
-          ctx.strokeStyle = `rgba(23, 59, 87, ${alpha.toFixed(3)})`;
+          ctx.strokeStyle = dark
+            ? `rgba(148, 197, 255, ${alpha.toFixed(3)})`
+            : `rgba(23, 59, 87, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
         }
@@ -271,11 +285,13 @@ export default function HeroAI3DModel() {
       for (let i = 0; i < projected.length; i++) {
         const p = projected[i];
         if (p.pz < 0) {
-          const alpha = Math.max(0.12, 0.4 * (1 + p.pz));
+          const alpha = Math.max(0.14, (dark ? 0.52 : 0.4) * (1 + p.pz));
           const r = p.size * p.scale * 0.75;
           ctx.beginPath();
           ctx.arc(p.px, p.py, Math.max(1, r), 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(23, 59, 87, ${alpha.toFixed(3)})`;
+          ctx.fillStyle = dark
+            ? `rgba(148, 197, 255, ${alpha.toFixed(3)})`
+            : `rgba(23, 59, 87, ${alpha.toFixed(3)})`;
           ctx.fill();
         }
       }
@@ -324,13 +340,13 @@ export default function HeroAI3DModel() {
 
       // Neon Orange Shadow
       ctx.shadowColor = '#F97316';
-      ctx.shadowBlur = 18;
+      ctx.shadowBlur = dark ? 24 : 18;
       ctx.fillStyle = '#FFFFFF';
       ctx.fillText('AI', cx, cy - 2);
 
-      // Second crisp pass for contrast against light hero background
+      // Second crisp pass for contrast against active theme background
       ctx.shadowBlur = 0;
-      ctx.fillStyle = '#0B1F33';
+      ctx.fillStyle = dark ? '#FFFFFF' : '#0B1F33';
       ctx.fillText('AI', cx, cy - 2);
       ctx.restore();
 
@@ -435,7 +451,9 @@ export default function HeroAI3DModel() {
           ctx.beginPath();
           ctx.moveTo(p1.px, p1.py);
           ctx.lineTo(p2.px, p2.py);
-          ctx.strokeStyle = 'rgba(23, 59, 87, 0.45)';
+          ctx.strokeStyle = dark
+            ? 'rgba(148, 197, 255, 0.58)'
+            : 'rgba(23, 59, 87, 0.45)';
           ctx.lineWidth = 1.3;
           ctx.stroke();
         }
@@ -464,7 +482,7 @@ export default function HeroAI3DModel() {
 
       ctx.beginPath();
       ctx.arc(sat2P.px, sat2P.py, 3.8 * sat2P.scale, 0, Math.PI * 2);
-      ctx.fillStyle = '#0B1F33';
+      ctx.fillStyle = dark ? '#93C5FD' : '#0B1F33';
       ctx.fill();
 
       animId = requestAnimationFrame(render);
@@ -494,134 +512,6 @@ export default function HeroAI3DModel() {
           aria-label="Interactive 3D AI Neural Constellation Sphere"
           className="h-full w-full block"
         />
-
-        {/* TOP STATUS BADGE: AI AGENTS · LIVE (From Reference Image) */}
-        <motion.div
-          animate={reducedMotion ? undefined : { y: [0, -4, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute top-1 left-2 sm:top-2 sm:left-4 z-20"
-        >
-          <div className="flex items-center gap-2 rounded-full border border-[#173B57]/15 bg-white/95 px-3 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_8px_20px_rgba(11,31,51,0.08)] backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span className="font-mono text-[9px] sm:text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#0B1F33]">
-              AI AGENTS · LIVE
-            </span>
-          </div>
-        </motion.div>
-
-        {/* BOTTOM HELPER: DRAG TO SPIN HINT */}
-        <div className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 z-20">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F33]/8 px-2.5 py-0.5 font-mono text-[9px] font-semibold text-[#173B57]/70 backdrop-blur-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
-            DRAG 360° TO SPIN
-          </span>
-        </div>
-
-        {/* DESKTOP/TABLET FLOATING HUD CARD: RETRIEVAL PIPELINE (Top Right) */}
-        <motion.div
-          animate={reducedMotion ? undefined : { y: [0, 5, 0] }}
-          transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
-          className="pointer-events-none hidden md:block absolute -top-1 -right-3 z-20 w-[170px] lg:w-[190px]"
-        >
-          <div className="rounded-2xl border border-[#173B57]/15 bg-white/95 p-3 shadow-[0_12px_28px_rgba(11,31,51,0.12)] backdrop-blur-md">
-            <div className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#F97316] mb-2 flex items-center justify-between">
-              <span>RETRIEVAL PIPELINE</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
-            </div>
-            <ul className="space-y-1.5 text-[10px] text-[#173B57] font-medium">
-              <li className="flex items-center gap-1.5">
-                <span className="h-1 w-1 rounded-full bg-[#F97316]" />
-                <span>Understand intent</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span className="h-1 w-1 rounded-full bg-[#F97316]" />
-                <span>Knowledge vector search</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span className="h-1 w-1 rounded-full bg-[#F97316]" />
-                <span>Synthesize answer</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span className="h-1 w-1 rounded-full bg-emerald-500" />
-                <span>Live CRM sync</span>
-              </li>
-            </ul>
-          </div>
-        </motion.div>
-
-        {/* DESKTOP/TABLET FLOATING HUD CARD: GRIT ASSISTANT (Bottom Left) */}
-        <motion.div
-          animate={reducedMotion ? undefined : { y: [0, -6, 0] }}
-          transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-          className="pointer-events-none hidden md:block absolute -bottom-2 -left-4 z-20 w-[190px] lg:w-[215px]"
-        >
-          <div className="rounded-2xl border border-[#173B57]/15 bg-white/95 p-3 shadow-[0_12px_32px_rgba(11,31,51,0.14)] backdrop-blur-md">
-            <div className="flex items-center gap-1.5 mb-2">
-              <div className="flex h-4 w-4 items-center justify-center rounded-md bg-[#F97316] text-[10px] font-bold text-white">
-                +
-              </div>
-              <span className="font-display text-[10.5px] font-bold text-[#0B1F33]">
-                GRIT Assistant
-              </span>
-            </div>
-            <div className="space-y-1.5">
-              <div className="rounded-lg bg-[#FAF7F2] p-1.5 text-[9.5px] text-[#173B57]">
-                Do you integrate with HubSpot?
-              </div>
-              <div className="rounded-lg bg-gradient-to-r from-[#F97316] to-[#EA580C] p-1.5 text-[9.5px] font-medium text-white shadow-xs">
-                Yes! Real-time sync with chat history.
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* DESKTOP/TABLET FLOATING HUD CARD: LEADS CAPTURED (Bottom Right) */}
-        <motion.div
-          animate={reducedMotion ? undefined : { y: [0, 4, 0] }}
-          transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-          className="pointer-events-none hidden lg:block absolute bottom-3 -right-3 z-20 w-[155px]"
-        >
-          <div className="rounded-2xl border border-[#173B57]/15 bg-[#0B1F33] p-3 shadow-[0_14px_30px_rgba(11,31,51,0.22)]">
-            <div className="font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-white/70 mb-1">
-              LEADS CAPTURED
-            </div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-display text-lg font-extrabold text-white">
-                1,384
-              </span>
-              <span className="font-mono text-[10px] font-bold text-emerald-400">
-                +18%
-              </span>
-            </div>
-            {/* Mini Sparkline SVG */}
-            <svg
-              className="mt-1 h-5 w-full overflow-visible"
-              viewBox="0 0 100 24"
-              fill="none"
-            >
-              <path
-                d="M0 18 Q 20 20, 35 12 T 70 8 T 100 2"
-                stroke="#F97316"
-                strokeWidth="2"
-                fill="none"
-              />
-              <path
-                d="M0 18 Q 20 20, 35 12 T 70 8 T 100 2 L 100 24 L 0 24 Z"
-                fill="url(#sparkGrad)"
-                opacity="0.3"
-              />
-              <defs>
-                <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#F97316" />
-                  <stop offset="100%" stopColor="#F97316" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-        </motion.div>
       </div>
     </div>
   );

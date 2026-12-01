@@ -86,14 +86,14 @@ function CompactCaseStudyCard({
         }
         animate={reducedMotion ? undefined : { y: isHovered ? -6 : 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-        className={`group relative flex h-full overflow-hidden rounded-[22px] border bg-white cursor-pointer transition-all duration-400 ${
+        className={`group relative flex h-full overflow-hidden rounded-[22px] border bg-white dark:bg-[#0D2136] cursor-pointer transition-all duration-400 ${
           isSingleFeatured
             ? 'flex-col lg:flex-row items-stretch'
             : 'flex-col justify-between'
         } ${
           isHovered
             ? 'border-[#F97316]/65 shadow-[0_26px_56px_-18px_rgba(249,115,22,0.22)]'
-            : 'border-[#173B57]/13 shadow-[0_14px_38px_-18px_rgba(11,31,51,0.11)]'
+            : 'border-[#173B57]/13 dark:border-white/12 shadow-[0_14px_38px_-18px_rgba(11,31,51,0.11)] dark:shadow-[0_18px_42px_-18px_rgba(0,0,0,0.5)]'
         }`}
       >
         {/* Crisp Top Animated Accent Hairline (Cleanly Clipped Inside Rounded Card) */}
@@ -157,14 +157,14 @@ function CompactCaseStudyCard({
             isSingleFeatured ? 'lg:p-6 justify-center' : ''
           }`}
         >
-          {/* Floating Overlapping Hero Metric Pill (Bridges Dark Preview & White Surface) */}
+          {/* Floating Overlapping Hero Metric Pill (Bridges Dark Preview & Card Surface) */}
           {!isSingleFeatured && (
-            <div className="relative z-20 -mt-9 mb-3 inline-flex self-start items-baseline gap-2 rounded-xl border border-orange-200/80 bg-white px-3.5 py-1.5 shadow-[0_10px_24px_-8px_rgba(11,31,51,0.18)]">
+            <div className="relative z-20 -mt-9 mb-3 inline-flex self-start items-baseline gap-2 rounded-xl border border-orange-200/80 dark:border-[#F97316]/40 bg-white dark:bg-[#091829] px-3.5 py-1.5 shadow-[0_10px_24px_-8px_rgba(11,31,51,0.18)]">
               <span className="font-display text-base font-extrabold tracking-tight text-[#F97316]">
                 {stat}
               </span>
               {rest && (
-                <span className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#0B1F33]">
+                <span className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#0B1F33] dark:text-slate-200">
                   {rest}
                 </span>
               )}
@@ -173,7 +173,7 @@ function CompactCaseStudyCard({
 
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/80 px-2.5 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#EA580C]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 dark:border-[#F97316]/35 bg-orange-50/80 dark:bg-[#F97316]/15 px-2.5 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#EA580C] dark:text-[#FDBA74]">
                 {project.category}
               </span>
 
@@ -184,22 +184,22 @@ function CompactCaseStudyCard({
               )}
             </div>
 
-            <h3 className="font-display text-[17.5px] xl:text-[18.5px] font-extrabold tracking-tight text-[#0B1F33] leading-snug transition-colors duration-200 group-hover:text-[#F97316]">
+            <h3 className="font-display text-[17.5px] xl:text-[18.5px] font-extrabold tracking-tight text-[#0B1F33] dark:text-white leading-snug transition-colors duration-200 group-hover:text-[#F97316]">
               {project.title}
             </h3>
 
-            <p className="text-[13px] text-[#173B57] leading-relaxed line-clamp-2">
+            <p className="text-[13px] text-[#173B57] dark:text-slate-300 leading-relaxed line-clamp-2">
               {project.summary}
             </p>
           </div>
 
           {/* Sleek Compact Footer: 2 Micro-Tags + Tactile Action Pill */}
-          <div className="mt-4 pt-3.5 border-t border-[#173B57]/10 flex items-center justify-between gap-2">
+          <div className="mt-4 pt-3.5 border-t border-[#173B57]/10 dark:border-white/10 flex items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5 min-w-0">
               {project.tags.slice(0, 2).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md border border-[#173B57]/12 bg-[#FAF7F2] px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#0B1F33] truncate"
+                  className="rounded-md border border-[#173B57]/12 dark:border-white/12 bg-[#FAF7F2] dark:bg-white/[0.06] px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#0B1F33] dark:text-slate-200 truncate"
                 >
                   {tag}
                 </span>
@@ -210,7 +210,7 @@ function CompactCaseStudyCard({
               className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-display text-[11.5px] font-bold transition-all duration-300 ${
                 isHovered
                   ? 'bg-[#F97316] text-white shadow-md shadow-[#F97316]/30'
-                  : 'bg-[#0B1F33] text-white'
+                  : 'bg-[#0B1F33] dark:bg-white/12 text-white'
               }`}
             >
               <span>Case Study</span>
@@ -241,7 +241,7 @@ export default function PortfolioSection({
   return (
     <section
       id="case-studies"
-      className="relative scroll-mt-16 py-16 sm:py-22 lg:py-24 bg-[#F5F0E6] text-[#0B1F33] border-t border-[#173B57]/15 overflow-hidden"
+      className="relative scroll-mt-16 py-16 sm:py-22 lg:py-24 bg-[#F5F0E6] dark:bg-[#06111D] text-[#0B1F33] dark:text-slate-100 border-t border-[#173B57]/15 dark:border-white/10 overflow-hidden transition-colors duration-300"
     >
       {/* Subtle Architectural Grid */}
       <div
@@ -260,18 +260,18 @@ export default function PortfolioSection({
               <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
               <span>CASE STUDIES</span>
             </div>
-            <h2 className="font-display text-[1.9rem] leading-[1.14] font-extrabold text-[#0B1F33] sm:text-4xl lg:text-5xl">
+            <h2 className="font-display text-[1.9rem] leading-[1.14] font-extrabold text-[#0B1F33] dark:text-white sm:text-4xl lg:text-5xl">
               Digital Experiences Built for{' '}
               <span className="text-[#F97316]">Real ROI</span>
             </h2>
-            <p className="text-sm sm:text-base text-[#173B57] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#173B57] dark:text-slate-300 leading-relaxed">
               Verified AI chatbots, SaaS portals, and technical SEO rebuilds driving measurable growth.
             </p>
           </div>
 
           {/* Interactive Filter Tabs */}
           <div
-            className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#173B57]/15 bg-white p-1.5 shadow-xs self-start lg:self-auto"
+            className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#173B57]/15 dark:border-white/12 bg-white dark:bg-[#0D2136] p-1.5 shadow-xs self-start lg:self-auto"
             role="tablist"
             aria-label="Filter Case Studies"
           >
@@ -287,7 +287,7 @@ export default function PortfolioSection({
                   className={`relative px-3.5 py-2 rounded-xl text-xs font-bold transition-colors duration-200 cursor-pointer ${
                     isSelected
                       ? 'text-white'
-                      : 'text-[#173B57] hover:text-[#0B1F33]'
+                      : 'text-[#173B57] dark:text-slate-300 hover:text-[#0B1F33] dark:hover:text-white'
                   }`}
                 >
                   {isSelected && (

@@ -77,7 +77,7 @@ export default function BlogPage() {
     : filteredPosts;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F0E6] text-[#0B1F33] overflow-x-clip">
+    <div className="subpage-theme min-h-screen flex flex-col bg-[#F5F0E6] dark:bg-[#06111D] text-[#0B1F33] dark:text-slate-100 overflow-x-clip transition-colors duration-300">
       <Navbar
         isScrolled={isScrolled}
         mobileMenuOpen={mobileMenuOpen}

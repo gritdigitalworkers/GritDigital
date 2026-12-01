@@ -182,9 +182,9 @@ export const BLOG_POSTS = [
     date: 'Oct 28, 2026',
     readTime: '5 min read',
     author: {
-      name: 'Inam ul Haq',
-      role: 'Co-Founder & Chief Creative Officer',
-      initials: 'IH',
+      name: 'Grit Digital Studio',
+      role: 'Growth & Strategy Team',
+      initials: 'GD',
     },
     tags: ['Viral Reels', 'Video Editing', 'Content Strategy'],
     keyTakeaways: [
@@ -235,9 +235,9 @@ export const BLOG_POSTS = [
     date: 'Oct 19, 2026',
     readTime: '6 min read',
     author: {
-      name: 'Rida Chaudhary',
-      role: 'Co-Founder & Executive Director',
-      initials: 'RC',
+      name: 'Grit Digital Studio',
+      role: 'Product & UX Team',
+      initials: 'GD',
     },
     tags: ['B2B SaaS', 'Copywriting', 'Landing Pages'],
     keyTakeaways: [
@@ -288,9 +288,9 @@ export const BLOG_POSTS = [
     date: 'Oct 10, 2026',
     readTime: '5 min read',
     author: {
-      name: 'Sadia Parveen',
-      role: 'Managing Director',
-      initials: 'SP',
+      name: 'Grit Digital Studio',
+      role: 'Engineering & Delivery Team',
+      initials: 'GD',
     },
     tags: ['Agency Operations', 'Sprint Delivery', 'Brand Scaling'],
     keyTakeaways: [

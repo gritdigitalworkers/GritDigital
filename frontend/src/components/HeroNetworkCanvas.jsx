@@ -1,11 +1,18 @@
 import { useEffect, useRef } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 /**
  * Subtle ambient architectural constellation backdrop for the Hero section.
- * Intentionally light and restrained so the foreground 3D AI Neural Brain stands out cleanly.
+ * Adapts live between warm-cream Light Mode and deep-navy Dark Mode.
  */
 export function HeroNetworkCanvas() {
   const canvasRef = useRef(null);
+  const { isDark } = useTheme();
+  const isDarkRef = useRef(isDark);
+
+  useEffect(() => {
+    isDarkRef.current = isDark;
+  }, [isDark]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -65,6 +72,7 @@ export function HeroNetworkCanvas() {
         }
       }
 
+      const dark = isDarkRef.current;
       const maxDist = Math.max(200, Math.min(width * 0.22, 290));
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -77,11 +85,13 @@ export function HeroNetworkCanvas() {
           const by = b.ry * height;
           const dist = Math.hypot(ax - bx, ay - by);
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.11;
+            const alpha = (1 - dist / maxDist) * (dark ? 0.16 : 0.11);
             ctx.beginPath();
             ctx.moveTo(ax, ay);
             ctx.lineTo(bx, by);
-            ctx.strokeStyle = `rgba(23, 59, 87, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = dark
+              ? `rgba(148, 197, 255, ${alpha.toFixed(3)})`
+              : `rgba(23, 59, 87, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
@@ -93,8 +103,12 @@ export function HeroNetworkCanvas() {
         ctx.beginPath();
         ctx.arc(n.rx * width, n.ry * height, n.accent ? 2.2 : 1.4, 0, Math.PI * 2);
         ctx.fillStyle = n.accent
-          ? 'rgba(249, 115, 22, 0.55)'
-          : 'rgba(23, 59, 87, 0.26)';
+          ? dark
+            ? 'rgba(249, 115, 22, 0.75)'
+            : 'rgba(249, 115, 22, 0.55)'
+          : dark
+            ? 'rgba(148, 197, 255, 0.38)'
+            : 'rgba(23, 59, 87, 0.26)';
         ctx.fill();
       }
 

@@ -69,7 +69,7 @@ export default function BlogPostPage() {
 
   if (!post) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F5F0E6] text-[#0B1F33]">
+      <div className="subpage-theme min-h-screen flex flex-col bg-[#F5F0E6] dark:bg-[#06111D] text-[#0B1F33] dark:text-slate-100 transition-colors duration-300">
         <Navbar
           isScrolled={isScrolled}
           mobileMenuOpen={mobileMenuOpen}
@@ -112,7 +112,7 @@ export default function BlogPostPage() {
   const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F0E6] text-[#0B1F33] overflow-x-clip">
+    <div className="subpage-theme min-h-screen flex flex-col bg-[#F5F0E6] dark:bg-[#06111D] text-[#0B1F33] dark:text-slate-100 overflow-x-clip transition-colors duration-300">
       {/* Top Reading Progress Indicator */}
       <motion.div
         style={{ scaleX: readingProgress }}

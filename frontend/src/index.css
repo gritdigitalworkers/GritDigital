@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -14,17 +15,35 @@
     --brand-text-secondary: #173B57;
   }
 
+  .dark {
+    --brand-bg: #06111D;
+    --brand-bg-soft: #0A1929;
+    --brand-navy: #0B1F33;
+    --brand-secondary: #94A3B8;
+    --brand-card: #0D2034;
+    --brand-border: rgba(255, 255, 255, 0.12);
+    --brand-orange: #F97316;
+    --brand-orange-hover: #EA580C;
+    --brand-text-primary: #F8FAFC;
+    --brand-text-secondary: #CBD5E1;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #F5F0E6;
-    color: #0B1F33;
+    background-color: var(--brand-bg);
+    color: var(--brand-text-primary);
     color-scheme: light;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    background-color: #F5F0E6;
-    color: #0B1F33;
+    background-color: var(--brand-bg);
+    color: var(--brand-text-primary);
+    transition: background-color 260ms ease, color 260ms ease;
   }
 
   ::selection {
@@ -52,6 +71,14 @@
     linear-gradient(180deg, #F5F0E6 0%, #FFFFFF 55%, #F5F0E6 100%);
 }
 
+/* Deep Midnight Navy Hero Surface in Dark Mode */
+.dark .bg-hero-light {
+  background:
+    radial-gradient(ellipse 68% 58% at 14% 12%, rgba(249, 115, 22, 0.14) 0%, rgba(11, 31, 51, 0.45) 52%, transparent 80%),
+    radial-gradient(ellipse 58% 50% at 85% 22%, rgba(56, 189, 248, 0.09) 0%, transparent 68%),
+    linear-gradient(180deg, #050E18 0%, #09192A 54%, #06111D 100%);
+}
+
 /* Subtle Architectural Grid Pattern */
 .bg-grid-pattern {
   background-image:
@@ -64,6 +91,13 @@
   background-image:
     linear-gradient(to right, rgba(23, 59, 87, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(23, 59, 87, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 197, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 197, 255, 0.06) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -102,4 +136,47 @@
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Scoped Dark Mode coverage for secondary catalog & blog pages */
+.dark .subpage-theme main .bg-white,
+.dark .subpage-theme main .bg-white\/90,
+.dark .subpage-theme main .bg-white\/95 {
+  background-color: #0D2136;
+}
+
+.dark .subpage-theme main .bg-\[\#FAF7F2\],
+.dark .subpage-theme main .bg-\[\#FAF7F2\]\/80,
+.dark .subpage-theme main .bg-\[\#FAF7F2\]\/90 {
+  background-color: #091829;
+}
+
+.dark .subpage-theme main .bg-\[\#F5F0E6\] {
+  background-color: #06111D;
+}
+
+.dark .subpage-theme main .bg-orange-50,
+.dark .subpage-theme main .bg-orange-50\/80,
+.dark .subpage-theme main .bg-orange-50\/60 {
+  background-color: rgba(249, 115, 22, 0.14);
+}
+
+.dark .subpage-theme main .text-\[\#0B1F33\] {
+  color: #F8FAFC;
+}
+
+.dark .subpage-theme main .text-\[\#173B57\],
+.dark .subpage-theme main .text-\[\#334155\],
+.dark .subpage-theme main .text-\[\#475569\] {
+  color: #CBD5E1;
+}
+
+.dark .subpage-theme main .border-\[\#173B57\]\/15,
+.dark .subpage-theme main .border-\[\#173B57\]\/20,
+.dark .subpage-theme main .border-gray-200 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark .subpage-theme main .border-orange-200 {
+  border-color: rgba(249, 115, 22, 0.35);
 }

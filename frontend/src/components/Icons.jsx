@@ -1,8 +1,13 @@
+import { useTheme } from '../context/ThemeContext';
+
 export function BrandLogo({ className = '', darkText = false }) {
+  const { isDark } = useTheme();
+  const useDarkTextLogo = darkText && !isDark;
+
   return (
     <div className={`inline-flex items-center select-none group ${className}`}>
       <img
-        src={darkText ? '/logo-dark-text.png' : '/logo-transparent.png'}
+        src={useDarkTextLogo ? '/logo-dark-text.png' : '/logo-transparent.png'}
         alt="Grit Digital"
         className="h-9 sm:h-11 w-auto max-w-[170px] sm:max-w-[205px] object-contain transition-transform duration-300 group-hover:scale-105"
         onError={(e) => {
