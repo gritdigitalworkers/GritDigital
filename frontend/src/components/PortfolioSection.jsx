@@ -258,14 +258,14 @@ export default function PortfolioSection({
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#F97316]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
-              <span>CASE STUDIES</span>
+              <span>AI USE CASES</span>
             </div>
             <h2 className="font-display text-[1.9rem] leading-[1.14] font-extrabold text-[#0B1F33] dark:text-white sm:text-4xl lg:text-5xl">
-              Digital Experiences Built for{' '}
-              <span className="text-[#F97316]">Real ROI</span>
+              AI Systems Built for{' '}
+              <span className="text-[#F97316]">Real Impact</span>
             </h2>
             <p className="text-sm sm:text-base text-[#173B57] dark:text-slate-300 leading-relaxed">
-              Verified AI chatbots, SaaS portals, and technical SEO rebuilds driving measurable growth.
+              Practical AI voice receptionists, CRM lead follow-up agents, and support assistants solving everyday business bottlenecks.
             </p>
           </div>
 

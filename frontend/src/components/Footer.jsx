@@ -18,16 +18,16 @@ export default function Footer({ onSelectService, handleNavClick }) {
   };
 
   const aiSoftwareLinks = [
-    { label: 'AI Chatbots', service: 'Custom AI Chatbot & Agent' },
-    { label: 'AI Agents', service: 'Custom AI Chatbot & Agent' },
-    { label: 'Custom Web Apps', service: 'AI-Powered Web App / SaaS' },
-    { label: 'API Integrations', service: 'AI-Powered Web App / SaaS' },
+    { label: 'AI Agents & Workflows', service: 'AI Agents & Workflow Automation' },
+    { label: 'AI Voice Agents', service: 'AI Voice Agents' },
+    { label: 'AI Chatbots & Messaging', service: 'AI Chatbots & Messaging' },
+    { label: 'Custom Knowledge AI', service: 'Custom Knowledge Assistant' },
   ];
 
   const growthCompanyLinks = [
-    { label: 'Technical SEO', service: 'Technical & AI SEO' },
-    { label: 'UI/UX Design', service: 'Custom Web App & UI/UX' },
-    { label: 'Case Studies', section: 'case-studies' },
+    { label: 'SEO & AI Search', to: '/digital-team#seo-ai-search-visibility' },
+    { label: 'Paid Ads & Creative', to: '/digital-team#paid-ads-performance-marketing' },
+    { label: 'Web & E-Commerce', to: '/digital-team#web-ecommerce-maintenance' },
     { label: 'Contact', section: 'contact' },
   ];
 
@@ -105,7 +105,14 @@ export default function Footer({ onSelectService, handleNavClick }) {
             <ul className="space-y-2.5 text-sm font-medium text-[#334155] dark:text-slate-300">
               {growthCompanyLinks.map((item) => (
                 <li key={item.label}>
-                  {item.service ? (
+                  {item.to ? (
+                    <Link
+                      to={item.to}
+                      className="inline-block transition-colors duration-150 hover:text-[#F97316]"
+                    >
+                      {item.label}
+                    </Link>
+                  ) : item.service ? (
                     <button
                       type="button"
                       onClick={() => onSelectService?.(item.service)}
@@ -186,13 +193,6 @@ export default function Footer({ onSelectService, handleNavClick }) {
             <Link to="/blog" className="font-semibold hover:text-[#F97316] transition-colors">
               AI &amp; Growth Blog
             </Link>
-            <a
-              href="#home"
-              onClick={(e) => handleNavClick?.(e, 'home')}
-              className="font-bold text-[#F97316] hover:text-[#EA580C] transition-colors"
-            >
-              Back to Top ↑
-            </a>
           </div>
         </div>
       </div>

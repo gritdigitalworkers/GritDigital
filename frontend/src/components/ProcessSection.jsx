@@ -12,24 +12,24 @@ const AUTO_CYCLE_MS = 4600;
 
 const STAGE_DETAILS = [
   {
-    phase: 'PHASE 01 · AUDIT',
-    deliverables: ['Workflow Mapping', 'AI ROI Blueprint', 'Technical Scope'],
-    statusLabel: 'RADAR SCAN ACTIVE',
+    phase: 'PHASE 01 · DISCOVER',
+    deliverables: ['Workflow Mapping', 'Tool Audit', 'High-ROI Use Cases'],
+    statusLabel: 'DISCOVERY SCAN ACTIVE',
   },
   {
-    phase: 'PHASE 02 · BLUEPRINT',
-    deliverables: ['Interactive UI/UX', 'Database Schemas', 'Model Architecture'],
-    statusLabel: 'STACK SYNCED',
+    phase: 'PHASE 02 · DESIGN',
+    deliverables: ['AI Solution Blueprint', 'Human Hand-Off Rules', 'Itemized Scope'],
+    statusLabel: 'ARCHITECTURE READY',
   },
   {
-    phase: 'PHASE 03 · ENGINEERING',
-    deliverables: ['Full-Stack Code', 'RAG & AI Training', 'Rigorous QA'],
-    statusLabel: 'NEURAL PIPELINE LIVE',
+    phase: 'PHASE 03 · BUILD',
+    deliverables: ['Agent Configuration', 'CRM & API Sync', 'Real-Data Testing'],
+    statusLabel: 'AI PIPELINE LIVE',
   },
   {
-    phase: 'PHASE 04 · GROWTH',
-    deliverables: ['Zero-Downtime Launch', 'Technical SEO', 'Scale Optimization'],
-    statusLabel: 'GROWTH ENGINE ONLINE',
+    phase: 'PHASE 04 · LAUNCH & IMPROVE',
+    deliverables: ['Smooth Go-Live', 'Live Monitoring', 'Ongoing Refinement'],
+    statusLabel: 'AI ENGINE ACTIVE',
   },
 ];
 

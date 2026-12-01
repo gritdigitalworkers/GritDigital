@@ -252,13 +252,6 @@ export default function TeamSection() {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8"
         >
           <div className="space-y-2.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#0B1F33]/10 dark:border-white/15 bg-white/90 dark:bg-[#0D2136] px-3 py-1 shadow-2xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0B1F33] dark:text-slate-100">
-                MEET THE TEAM · {totalLabel} CORE SPECIALISTS
-              </span>
-            </div>
-
             <h2
               id="team-section-heading"
               className="font-display text-[1.95rem] leading-[1.12] font-bold tracking-tight text-[#0B1F33] dark:text-white sm:text-4xl lg:text-[2.85rem]"

@@ -1,7 +1,7 @@
 export const AGENCY_INFO = {
   name: 'Grit Digital',
   shortName: 'Grit Digital',
-  tagline: 'Enterprise AI Engineering, Custom Software & Technical SEO Studio',
+  tagline: 'AI Automation, Autonomous Agents & Digital Growth Systems',
   email: 'hello@gritdigitalagancy.com',
   secondaryEmail: 'gritgrowthbymuntazir@gmail.com',
   phone: '+92 330 3947050',
@@ -18,189 +18,208 @@ export const NAV_LINKS = [
   { label: 'Case Studies', href: '#case-studies' },
   { label: 'Process', href: '#process' },
   { label: 'Why Us', href: '#why-us' },
+  {
+    label: 'Our Digital Team',
+    href: '#digital-team',
+    to: '/digital-team',
+  },
+  {
+    label: 'SPDO',
+    href: '#spdo',
+    to: '/spdo',
+    badge: 'Soon',
+    mobileBadge: 'Coming Soon',
+  },
 ];
 
 export const HERO_TRUST_STATS = [
-  { value: '50+', label: 'AI & Web Systems Deployed' },
-  { value: '24/7', label: 'Automated Lead Capture' },
-  { value: '3.5x', label: 'Average Client ROI' },
+  { value: '50+', label: 'AI Systems & Workflows Deployed' },
+  { value: '24/7', label: 'AI Call & Lead Coverage' },
+  { value: '3.5x', label: 'Faster Lead Response' },
 ];
 
 export const FORM_PRIMARY_SERVICES = [
-  'Custom AI Chatbot & Agent',
-  'AI-Powered Web App / SaaS',
-  'Custom Business Website',
-  'Technical & AI SEO',
-  'Full-Stack + Growth Package',
+  'AI Agents & Workflow Automation',
+  'AI Voice Agents',
+  'AI Chatbots & Messaging',
+  'Custom Knowledge Assistant',
+  'AI Sales & CRM Automation',
+  'AI Consulting & Training',
 ];
 
-// SECTION 3: 8 Core Services inside Deep Navy Bento Container (#0B1F33)
+// SECTION 3: 6 Core AI Services (Tier 1 — Pure AI Systems on Home Page)
 export const CORE_SERVICES_BENTO = [
   {
-    id: 'custom-ai-chatbots',
-    title: 'Custom AI Chatbots',
+    id: 'ai-agents-workflow-automation',
+    title: 'AI Agents & Workflow Automation',
     description:
-      '24/7 RAG-trained sales & support assistants integrated with your website, WhatsApp, and CRM.',
-    icon: 'bot',
-    badge: 'AI',
-    tag: 'RAG & WhatsApp',
-    category: 'AI First',
-    targetServiceId: 'ai-chatbot-development-integration',
-    formService: 'Custom AI Chatbot & Agent',
-  },
-  {
-    id: 'autonomous-ai-agents',
-    title: 'Autonomous AI Agents',
-    description:
-      'Multi-step AI workflows that qualify leads, book appointments, and automate repetitive operations.',
+      'Task-focused agents that handle multi-step operational work, connected directly to the tools your team already uses.',
+    bullets: [
+      'Onboarding, reporting, data entry & approval workflows',
+      'Built with n8n, Make, Zapier & custom code where needed',
+      'Human oversight & clear hand-off rules built in',
+    ],
     icon: 'cpu',
-    badge: 'AI',
-    tag: 'Workflow Agents',
-    category: 'AI First',
+    badge: 'AGENTS',
+    tag: 'n8n · Make · Zapier',
+    category: 'Agents & Voice',
     targetServiceId: 'ai-agents-business-assistants',
-    formService: 'Custom AI Chatbot & Agent',
+    formService: 'AI Agents & Workflow Automation',
   },
   {
-    id: 'ai-powered-web-saas',
-    title: 'AI-Powered Web & SaaS',
+    id: 'ai-voice-agents',
+    title: 'AI Voice Agents',
     description:
-      'Custom React, Next.js, and Node.js platforms embedded with OpenAI, Claude, and vector databases.',
+      'AI receptionists and calling assistants that pick up every call, day or night — syncing directly with your calendar and CRM.',
+    bullets: [
+      'Inbound call answering, booking & after-hours coverage',
+      'Outbound lead qualification & appointment reminders',
+      'Built for clinics, home services, real estate & local businesses',
+    ],
+    icon: 'headset',
+    badge: 'VOICE AI',
+    tag: '24/7 AI Receptionist',
+    category: 'Agents & Voice',
+    targetServiceId: 'ai-agents-business-assistants',
+    formService: 'AI Voice Agents',
+  },
+  {
+    id: 'ai-chatbots-messaging-assistants',
+    title: 'AI Chatbots & Messaging Assistants',
+    description:
+      'Chat experiences that answer common questions, qualify inquiries, and book appointments across the channels customers use daily.',
+    bullets: [
+      'Website, WhatsApp, Instagram & Messenger assistants',
+      'Automated appointment booking & instant lead capture',
+      'Smooth hand-off to your team when a human is needed',
+    ],
+    icon: 'bot',
+    badge: 'CHAT AI',
+    tag: 'Web · WhatsApp · IG',
+    category: 'Chat & Knowledge',
+    targetServiceId: 'ai-chatbot-development-integration',
+    formService: 'AI Chatbots & Messaging',
+  },
+  {
+    id: 'custom-knowledge-assistants',
+    title: 'Custom Knowledge Assistants',
+    description:
+      'Private AI trained on your own documents so staff and customers get accurate, source-backed answers in seconds.',
+    bullets: [
+      'Trained on SOPs, product catalogs, policies & help centers',
+      'Internal team assistants & customer-facing support',
+      'Source-backed answers with strict access controls',
+    ],
     icon: 'sparkles',
-    badge: 'AI',
-    tag: 'LLMs & Next.js',
-    category: 'AI First',
+    badge: 'RAG AI',
+    tag: 'Private Company RAG',
+    category: 'Chat & Knowledge',
     targetServiceId: 'ai-tools-api-integrations',
-    formService: 'AI-Powered Web App / SaaS',
+    formService: 'Custom Knowledge Assistant',
   },
   {
-    id: 'full-stack-web-development',
-    title: 'Full-Stack Web Development',
+    id: 'ai-sales-lead-automation',
+    title: 'AI Sales & Lead Automation',
     description:
-      'High-speed, conversion-focused business websites, e-commerce stores, and custom web portals.',
-    icon: 'code',
-    badge: 'WEB',
-    tag: 'React & Node.js',
-    category: 'Engineering',
-    targetServiceId: 'custom-website-development',
-    formService: 'Custom Business Website',
-  },
-  {
-    id: 'technical-ai-seo',
-    title: 'Technical & AI-Driven SEO',
-    description:
-      'Core Web Vitals optimization, schema architecture, and programmatic SEO for #1 Google rankings.',
-    icon: 'search',
-    badge: 'SEO',
-    tag: 'Core Web Vitals',
-    category: 'Growth',
-    targetServiceId: 'search-engine-optimization-seo',
-    formService: 'Technical & AI SEO',
-  },
-  {
-    id: 'crm-api-integrations',
-    title: 'CRM & API Integrations',
-    description:
-      'Seamless data sync between your website, payment gateways, HubSpot, Salesforce, and AI tools.',
-    icon: 'message',
-    badge: 'API',
-    tag: 'HubSpot & Stripe',
-    category: 'AI First',
+      'Respond to every lead instantly, qualify prospects, and run consistent follow-up sequences directly inside your CRM.',
+    bullets: [
+      'Instant lead response, qualification & appointment setting',
+      'Automated follow-up sequences & pipeline management',
+      'CRM & GoHighLevel (GHL) setup, integrations & support',
+    ],
+    icon: 'target',
+    badge: 'SALES AI',
+    tag: 'CRM & GoHighLevel',
+    category: 'Sales & Strategy',
     targetServiceId: 'ai-lead-management-crm',
-    formService: 'Custom AI Chatbot & Agent',
+    formService: 'AI Sales & CRM Automation',
   },
   {
-    id: 'ui-ux-product-design',
-    title: 'UI/UX Product Design',
+    id: 'ai-consulting-training-implementation',
+    title: 'AI Consulting, Training & Implementation',
     description:
-      'Clean, modern interfaces engineered for intuitive user journeys and maximum conversion rates.',
-    icon: 'layout',
-    badge: 'UI/UX',
-    tag: 'Figma Systems',
-    category: 'Engineering',
-    targetServiceId: 'ui-ux-design',
-    formService: 'AI-Powered Web App / SaaS',
-  },
-  {
-    id: 'conversion-growth-marketing',
-    title: 'Conversion & Growth Marketing',
-    description:
-      'Data-backed landing page optimization, analytics tracking, and performance funnels that scale.',
-    icon: 'chart',
-    badge: 'GROWTH',
-    tag: 'CRO & Funnels',
-    category: 'Growth',
-    targetServiceId: 'meta-google-ads',
-    formService: 'Full-Stack + Growth Package',
+      'Clear, practical guidance for businesses that want to adopt AI safely and profitably without the guesswork.',
+    bullets: [
+      'AI readiness audits & high-ROI use-case prioritization',
+      'Tool selection, API & third-party system integrations',
+      'Team training, data privacy & governance guidance',
+    ],
+    icon: 'shield',
+    badge: 'ADVISORY',
+    tag: 'Audits & Governance',
+    category: 'Sales & Strategy',
+    targetServiceId: 'ai-automation-workflow-integration',
+    formService: 'AI Consulting & Training',
   },
 ];
 
-// SECTION 4: 6 Detailed Editorial Capability Rows
+// SECTION 4: 6 AI Industry Solutions & Applied AI Capabilities (Home = 100% AI)
 export const DETAILED_CAPABILITIES = [
   {
-    id: 'conversational-ai-rag',
+    id: 'clinics-healthcare-ai',
     mockupId: 'ai-marketing-automation',
-    icon: 'bot',
-    category: 'RAG & Conversational AI',
-    title: 'Conversational AI & RAG Systems',
+    icon: 'headset',
+    category: 'Industry AI · Healthcare',
+    title: 'Clinics & Healthcare AI Receptionist',
     description:
-      'Train custom LLMs on your company PDFs, catalogs, and databases with zero hallucination guardrails.',
-    tags: ['OpenAI / LangChain', 'WhatsApp & Web', 'CRM Sync'],
-    formService: 'Custom AI Chatbot & Agent',
+      '24/7 AI voice and chat receptionists that handle after-hours patient calls, book appointments, send reminders, and route urgent enquiries.',
+    tags: ['AI Receptionist', 'Appointment Booking', 'Enquiry Routing'],
+    formService: 'AI Voice Agents',
   },
   {
-    id: 'ai-workflow-automation',
+    id: 'real-estate-ai-leads',
     mockupId: 'crm-whatsapp-automation',
+    icon: 'target',
+    category: 'Industry AI · Real Estate',
+    title: 'Real Estate Instant Lead & Viewing AI',
+    description:
+      'Respond to property inquiries within minutes, answer listing Q&A, qualify serious buyers, book viewings, and automate CRM follow-ups.',
+    tags: ['Instant Response', 'Property Q&A', 'CRM & Viewing Sync'],
+    formService: 'AI Sales & CRM Automation',
+  },
+  {
+    id: 'home-services-ai-dispatch',
+    mockupId: 'ai-marketing-automation',
     icon: 'zap',
-    category: 'Autonomous Workflows',
-    title: 'AI Workflow & Business Automation',
+    category: 'Industry AI · Home Services',
+    title: 'Home Services Call & Job Scheduling AI',
     description:
-      'Eliminate manual data entry by connecting AI agents to your email, Slack, calendars, and invoicing.',
-    tags: ['Autonomous Agents', 'Make / n8n', 'Custom APIs'],
-    formService: 'Custom AI Chatbot & Agent',
+      'Capture every after-hours call, collect structured quote requests, schedule technician jobs, and dispatch calendar reminders automatically.',
+    tags: ['After-Hours Calls', 'Quote Requests', 'Job Scheduling'],
+    formService: 'AI Voice Agents',
   },
   {
-    id: 'custom-fullstack-web',
-    mockupId: 'website-development',
-    icon: 'code',
-    category: 'Cloud-Native Engineering',
-    title: 'Custom Full-Stack Web Applications',
+    id: 'ecommerce-ai-support',
+    mockupId: 'crm-whatsapp-automation',
+    icon: 'bot',
+    category: 'Industry AI · E-Commerce',
+    title: 'E-Commerce AI Support & Cart Recovery',
     description:
-      'Scalable, secure web apps and dashboards built with modern cloud-native architecture.',
-    tags: ['React / Next.js', 'Node.js / MERN', 'PostgreSQL / MongoDB'],
-    formService: 'AI-Powered Web App / SaaS',
+      'Resolve order and policy questions instantly via web and WhatsApp, run AI abandoned-cart flows, and escalate edge cases cleanly to staff.',
+    tags: ['Order Support Bot', 'Abandoned-Cart Flows', 'Human Escalation'],
+    formService: 'AI Chatbots & Messaging',
   },
   {
-    id: 'search-engine-optimization',
-    mockupId: 'seo-content-marketing',
-    icon: 'search',
-    category: 'Organic Search Growth',
-    title: 'Search Engine Optimization (SEO)',
-    description:
-      'Comprehensive technical audits, high-intent keyword strategy, and authority content systems.',
-    tags: ['Technical SEO', 'Local & Global', 'Programmatic SEO'],
-    formService: 'Technical & AI SEO',
-  },
-  {
-    id: 'ecommerce-booking-platforms',
-    mockupId: 'meta-google-ads',
-    icon: 'layout',
-    category: 'Digital Commerce',
-    title: 'E-Commerce & Booking Platforms',
-    description:
-      'Fast-loading storefronts and automated booking systems with integrated online payments.',
-    tags: ['Stripe / Local Gateways', 'Custom Checkout', 'Mobile-First'],
-    formService: 'Custom Business Website',
-  },
-  {
-    id: 'ongoing-ai-maintenance',
+    id: 'private-rag-knowledge-systems',
     mockupId: 'business-growth-strategy',
-    icon: 'shield',
-    category: 'Reliability & Scale',
-    title: 'Ongoing AI Maintenance & Scaling',
+    icon: 'sparkles',
+    category: 'Private Company AI',
+    title: 'Source-Backed Knowledge & SOP Assistants',
     description:
-      'Continuous prompt tuning, server monitoring, security updates, and performance scaling.',
-    tags: ['99.9% Uptime', '24/7 Monitoring', 'Dedicated Support'],
-    formService: 'Full-Stack + Growth Package',
+      'Turn internal SOPs, PDFs, product catalogs, and help centers into fast, accurate private assistants with role-based access controls.',
+    tags: ['SOP & Policy RAG', 'Source Citations', 'Access Controls'],
+    formService: 'Custom Knowledge Assistant',
+  },
+  {
+    id: 'ghl-n8n-workflow-orchestration',
+    mockupId: 'crm-whatsapp-automation',
+    icon: 'cpu',
+    category: 'Workflow & CRM Integration',
+    title: 'n8n, GoHighLevel & Custom API Automation',
+    description:
+      'Connect your existing CRM, calendars, notifications, and approval pipelines with human-in-the-loop governance and zero manual data entry.',
+    tags: ['n8n / Make / Zapier', 'GoHighLevel (GHL)', 'Human Oversight'],
+    formService: 'AI Agents & Workflow Automation',
   },
 ];
 
@@ -212,97 +231,97 @@ export const SERVICES_LIST = CORE_SERVICES_BENTO.map((s) => ({
   description: s.description,
 }));
 
-// SECTION 5: Case Studies (Filterable with layoutId tabs)
-export const CASE_STUDY_CATEGORIES = ['All', 'AI Chatbots', 'AI Web Apps', 'SEO & Growth'];
+// SECTION 5: Example AI Use Cases (100% AI Scenarios on Home)
+export const CASE_STUDY_CATEGORIES = ['All', 'AI Voice', 'AI Sales & CRM', 'AI Support'];
 
 export const PORTFOLIO_PROJECTS = [
   {
-    id: 'real-estate-ai-assistant',
-    mockupId: 'real-estate-lead-gen',
-    title: '24/7 AI Sales & Booking Assistant for Real Estate',
-    client: 'PrimeVista Developments',
-    category: 'AI Chatbots',
-    tags: ['RAG Chatbot', 'WhatsApp API', 'CRM Calendar Sync'],
-    metric: '+68% Lead Qualification Rate',
-    summary:
-      'Deployed a multilingual RAG chatbot across Web and WhatsApp that qualifies buyers and books site visits automatically.',
-    challenge:
-      'High-intent property inquiries arrived after office hours and went cold before manual sales reps followed up.',
-    solution:
-      'Trained a multilingual RAG assistant connected to live inventory, budget qualification logic, and automated site-visit scheduling.',
-    results: [
-      '+68% lead qualification rate across paid channels',
-      'Instant sub-10-second Web & WhatsApp responses 24/7',
-      'Automated appointment sync directly into team CRM calendars',
-    ],
-  },
-  {
-    id: 'ai-saas-analytics-crm',
+    id: 'dental-clinic-ai-receptionist',
     mockupId: 'saas-landing-page',
-    title: 'AI-Powered SaaS Analytics & CRM Dashboard',
-    client: 'Finlytics Cloud AI',
-    category: 'AI Web Apps',
-    tags: ['React / Node.js', 'AI Reporting', 'Automated Invoicing'],
-    metric: '40 hrs/week Saved in Ops',
+    title: 'AI Receptionist for a Dental Clinic',
+    client: 'Healthcare & Clinics · Example Scenario',
+    category: 'AI Voice',
+    tags: ['AI Voice Agent', 'Calendar Sync', 'SMS Reminders'],
+    metric: '24/7 Missed-Call Coverage',
     summary:
-      'Engineered a full-stack React & Node.js portal with automated AI reporting, client invoicing, and live chat.',
+      'Answers inbound calls after hours, books patient appointments directly into the clinic calendar, and sends automated reminders.',
     challenge:
-      'Operations managers spent 40+ hours weekly reconciling spreadsheets, drafting status reports, and handling billing manually.',
+      'After-hours patient enquiries and busy front-desk periods caused missed calls and lost appointment bookings every week.',
     solution:
-      'Built a unified MERN & PostgreSQL cloud portal with embedded AI report summaries, Stripe invoicing, and contextual support chat.',
+      'Configured an AI voice receptionist connected to the clinic calendar and CRM with clear escalation rules for urgent cases.',
     results: [
-      '40 hours saved every week across operations & reporting',
-      'Unified client billing, project KPIs, and live AI chat in one dashboard',
-      'Zero manual spreadsheet exports required for weekly executive briefs',
+      'Answers inbound calls immediately, day or night',
+      'Books and confirms appointments directly into the clinic schedule',
+      'Sends automated reminders to reduce no-shows and front-desk load',
     ],
   },
   {
-    id: 'b2b-technical-seo-redesign',
-    mockupId: 'ecommerce-website',
-    title: 'Technical SEO & Conversion Redesign for B2B Tech',
-    client: 'NovaGrid Enterprise Systems',
-    category: 'SEO & Growth',
-    tags: ['98+ Lighthouse', 'Programmatic SEO', 'Conversion UX'],
-    metric: '3.2x Organic Traffic in 4 Months',
+    id: 'real-estate-ai-lead-followup',
+    mockupId: 'real-estate-lead-gen',
+    title: 'AI Lead Follow-Up for a Real Estate Team',
+    client: 'Real Estate & Brokerage · Example Scenario',
+    category: 'AI Sales & CRM',
+    tags: ['AI Lead Qualification', 'WhatsApp & CRM', 'Viewing Booking'],
+    metric: 'Sub-Minute Lead Response',
     summary:
-      'Rebuilt site architecture for 98+ Lighthouse speed and launched programmatic landing pages that doubled inbound demos.',
+      'Responds to new buyer enquiries within minutes, answers property questions, qualifies intent, and books viewings into the CRM.',
     challenge:
-      'Slow bloated templates, weak schema markup, and poor mobile Core Web Vitals suppressed search visibility and demo bookings.',
+      'High-intent property leads arrived outside office hours and cooled off before agents could manually follow up.',
     solution:
-      'Re-engineered front-end architecture in React/Tailwind for sub-second speed, clean JSON-LD schema, and high-intent programmatic landing pages.',
+      'Deployed an AI sales assistant integrated with WhatsApp, website chat, and GoHighLevel CRM to qualify leads and schedule tours.',
     results: [
-      '3.2x surge in qualified organic traffic within 4 months',
-      '98+ Google Lighthouse mobile & desktop performance score',
-      '2x increase in inbound enterprise product demo bookings',
+      'Instant response and buyer qualification across channels 24/7',
+      'Automated viewing booking synced straight to agent calendars',
+      'Consistent CRM follow-up sequences with human hand-off when ready',
+    ],
+  },
+  {
+    id: 'ecommerce-ai-support-assistant',
+    mockupId: 'ecommerce-website',
+    title: 'AI Support Assistant for an Online Store',
+    client: 'E-Commerce Retail · Example Scenario',
+    category: 'AI Support',
+    tags: ['RAG Support Bot', 'Order Tracking', 'Human Hand-Off'],
+    metric: 'Instant Order & Policy Answers',
+    summary:
+      'Handles routine order, shipping, and policy questions across web and messaging while escalating complex cases cleanly to staff.',
+    challenge:
+      'Repetitive order-status and return-policy tickets overwhelmed the support team during peak campaign periods.',
+    solution:
+      'Trained a custom knowledge assistant on store policies, FAQs, and order lookup workflows with seamless human escalation.',
+    results: [
+      'Resolves routine order and policy queries automatically 24/7',
+      'Accurate, source-backed responses aligned to store policies',
+      'Escalates complex tickets with full conversation context to staff',
     ],
   },
 ];
 
-// SECTION 6: 4-Step Engineering Process
+// SECTION 6: 4-Step How We Work Process (Matches User's Exact 4 Steps)
 export const PROCESS_STEPS = [
   {
     step: '01',
-    title: 'Discovery & AI Audit',
+    title: 'Discover',
     description:
-      'We map your bottlenecks, identify high-ROI AI opportunities, and define technical scope.',
+      'We map your workflows, existing tools, and business goals to pinpoint the highest-value AI opportunities.',
   },
   {
     step: '02',
-    title: 'UI/UX & Architecture',
+    title: 'Design',
     description:
-      'Interactive wireframes, database schemas, and AI prompt/model architecture designed for scale.',
+      'We recommend the right AI solution, integrations, human hand-off rules, and a clear, itemized scope.',
   },
   {
     step: '03',
-    title: 'Agile Build & AI Training',
+    title: 'Build',
     description:
-      'Clean full-stack development, RAG training, API integrations, and rigorous QA testing.',
+      'We configure, integrate, and test your AI agents, voice systems, and automations using your real data.',
   },
   {
     step: '04',
-    title: 'Launch, SEO & Scale',
+    title: 'Launch & Improve',
     description:
-      'Zero-downtime deployment, technical SEO setup, and ongoing optimization as you grow.',
+      'We go live smoothly, monitor real-world performance, and refine your AI systems over time as you grow.',
   },
 ];
 
@@ -414,36 +433,36 @@ export const TEAM_MEMBERS = [
   },
 ];
 
-// SECTION 8: Why Choose Us (3 Stat Boxes + 4 Stacked Animated Feature Cards)
+// SECTION 8: Why Choose Us (3 Stat Boxes + 4 Stacked Animated Feature Cards — AI-Focused)
 export const WHY_US_STATS = [
-  { value: '99.9%', label: 'System Uptime' },
-  { value: '2–4 Wks', label: 'MVP Launch' },
-  { value: '100%', label: 'Custom Code' },
+  { value: '24/7', label: 'AI Coverage' },
+  { value: '2–4 Wks', label: 'Fast Go-Live' },
+  { value: '100%', label: 'Human Oversight' },
 ];
 
 export const WHY_CHOOSE_US = [
   {
-    title: 'Enterprise-Grade AI Security',
+    title: 'Goal-First AI Engineering',
     description:
-      'Your business data stays private with strict guardrails, encrypted APIs, and zero public model training.',
+      'AI systems shaped around your real operational goals and revenue outcomes — never tool-first sales pitches.',
+    icon: 'target',
+  },
+  {
+    title: 'Human Oversight Built In',
+    description:
+      'We remove repetitive work without replacing your staff — with clear escalation and hand-off rules wherever accuracy matters.',
     icon: 'shield',
   },
   {
-    title: 'Engineered for Speed & SEO',
+    title: 'Connected to Your Existing Tools',
     description:
-      'Every line of code is optimized for sub-second load times and top search engine rankings.',
-    icon: 'zap',
-  },
-  {
-    title: 'Seamless Tool Integration',
-    description:
-      'Our chatbots and web apps plug directly into your existing WhatsApp, CRM, and payment workflows.',
+      'Our voice agents, chatbots, and workflows plug straight into WhatsApp, GoHighLevel, calendars, n8n, and your CRM.',
     icon: 'cpu',
   },
   {
-    title: 'Dedicated Post-Launch Partner',
+    title: 'Privacy, Governance & Ongoing Tuning',
     description:
-      'We stay with you after launch for continuous AI tuning, feature updates, and scaling support.',
+      'Data-minimization practices, access controls, clear communication, and continuous post-launch AI refinement.',
     icon: 'headset',
   },
 ];

@@ -5,6 +5,9 @@ import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
 import BlogPage from './pages/BlogPage';
 import BlogPostPage from './pages/BlogPostPage';
+import DigitalTeamPage from './pages/DigitalTeamPage';
+import SpdoPage from './pages/SpdoPage';
+import BackToTopButton from './components/BackToTopButton';
 import './App.css';
 
 function ScrollToTopOnRoute() {
@@ -12,7 +15,10 @@ function ScrollToTopOnRoute() {
 
   useEffect(() => {
     if (
-      (pathname.startsWith('/blog') || pathname === '/services') &&
+      (pathname.startsWith('/blog') ||
+        pathname === '/services' ||
+        pathname === '/digital-team' ||
+        pathname === '/spdo') &&
       !state?.scrollToServiceId &&
       !hash
     ) {
@@ -40,10 +46,13 @@ export default function App() {
           <Route path="/why-us" element={<HomePage defaultSection="why-us" />} />
           <Route path="/about" element={<HomePage defaultSection="why-us" />} />
           <Route path="/contact" element={<HomePage defaultSection="contact" />} />
+          <Route path="/digital-team" element={<DigitalTeamPage />} />
+          <Route path="/spdo" element={<SpdoPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
+        <BackToTopButton />
       </BrowserRouter>
     </ThemeProvider>
   );

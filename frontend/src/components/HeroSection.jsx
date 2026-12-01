@@ -5,16 +5,16 @@ import { AnimatedStatValue } from './MotionPrimitives';
 import HeroAI3DModel from './HeroAI3DModel';
 
 const HERO_PILLARS = [
-  { label: 'AI Solutions', href: '#ai-solutions' },
-  { label: 'Custom Software', href: '#capabilities' },
-  { label: 'Business Automation', href: '#ai-solutions' },
+  { label: 'AI Agents & Automation', href: '#ai-solutions' },
+  { label: 'AI Voice & Chatbots', href: '#ai-solutions' },
+  { label: 'AI Sales & Knowledge', href: '#capabilities' },
 ];
 
 export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-hero-light pt-20 pb-12 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 text-[#0B1F33] dark:text-slate-100 transition-colors duration-300"
+      className="relative overflow-hidden bg-hero-light pt-20 pb-12 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-20 text-[#0B1F33] dark:text-slate-100 transition-colors duration-300"
     >
       {/* Subtle Architectural Constellation Mesh */}
       <HeroNetworkCanvas />
@@ -42,7 +42,7 @@ export default function HeroSection() {
 
             {/* Subheadline */}
             <p className="max-w-xl text-[14.5px] sm:text-base lg:text-[17px] text-[#173B57] dark:text-slate-300 leading-[1.65] font-normal">
-              We help ambitious businesses transform operations, automate workflows, and accelerate growth through intelligent AI solutions and custom software development.
+              We build practical AI systems that save time, capture revenue, and improve customer response — from autonomous agents and 24/7 voice receptionists to custom RAG assistants and CRM automation.
             </p>
 
             {/* 3 Core Focus Pills: AI Solutions · Custom Software · Business Automation */}

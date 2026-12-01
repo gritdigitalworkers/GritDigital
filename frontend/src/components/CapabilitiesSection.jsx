@@ -18,14 +18,14 @@ export default function CapabilitiesSection({ onSelectService }) {
         >
           <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#F97316]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
-            <span>DETAILED CAPABILITIES</span>
+            <span>INDUSTRY AI SOLUTIONS</span>
           </div>
           <h2 className="font-display text-[1.9rem] leading-[1.15] font-extrabold text-[#0B1F33] dark:text-white sm:text-4xl lg:text-5xl">
-            Explore Our End-to-End{' '}
-            <span className="text-[#F97316]">Capabilities</span>
+            Ready-to-Adapt AI Systems for{' '}
+            <span className="text-[#F97316]">Real Operations</span>
           </h2>
           <p className="text-sm sm:text-base lg:text-lg text-[#173B57] dark:text-slate-300 leading-relaxed">
-            From retrieval-augmented conversational AI to cloud-native engineering and technical SEO infrastructure.
+            Built around the everyday bottlenecks each sector faces most — from 24/7 AI receptionists and lead qualification to private RAG knowledge and CRM workflows.
           </p>
         </motion.div>
 

@@ -43,7 +43,7 @@ export default function HomePage({ defaultSection = null }) {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
-    service: location.state?.selectedService || 'Custom AI Chatbot & Agent',
+    service: location.state?.selectedService || 'AI Agents & Workflow Automation',
     details: '',
   });
   const [formStatus, setFormStatus] = useState({
@@ -177,28 +177,74 @@ export default function HomePage({ defaultSection = null }) {
     handleNavClick(null, 'contact');
   };
 
-  const handleContactSubmit = async (e) => {
-    e.preventDefault();
-    setFormStatus({ submitting: true, submitted: false, error: null });
+  const buildContactEmailLinks = useCallback((data) => {
+    const service = (data?.service || 'Custom AI & Software Inquiry').trim();
+    const fullName = (data?.fullName || '').trim();
+    const email = (data?.email || '').trim();
+    const details = (data?.details || '').trim();
 
+    const subject = `Project Brief: ${service}${fullName ? ` — ${fullName}` : ''}`;
+    const bodyLines = [
+      `Hello ${AGENCY_INFO.shortName} Team,`,
+      '',
+      'I would like to discuss a new project. Here are my submitted details:',
+      '',
+      `Focus Area: ${service}`,
+      `Full Name: ${fullName || 'N/A'}`,
+      `Work Email: ${email || 'N/A'}`,
+      '',
+      'Project Scope & Goals:',
+      details || 'N/A',
+      '',
+      'Best regards,',
+      fullName || 'Client',
+    ];
+
+    const mailtoUrl = `mailto:${AGENCY_INFO.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(bodyLines.join('\r\n'))}`;
+
+    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      AGENCY_INFO.email
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      bodyLines.join('\n')
+    )}`;
+
+    return { mailtoUrl, gmailComposeUrl };
+  }, []);
+
+  const handleContactSubmit = (e) => {
+    e.preventDefault();
+
+    const { mailtoUrl, gmailComposeUrl } = buildContactEmailLinks(formData);
+    const isMobileDevice =
+      typeof navigator !== 'undefined' &&
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isMobileDevice) {
+      window.location.href = mailtoUrl;
+    } else {
+      const opened = window.open(
+        gmailComposeUrl,
+        '_blank',
+        'noopener,noreferrer'
+      );
+      if (!opened) {
+        window.location.href = gmailComposeUrl;
+      }
+    }
+
+    // Optional background API log when local backend is running (non-blocking)
     const payload = {
       ...formData,
       phone: 'Website Consultation CTA',
       budget: 'Strategy Call',
     };
-
-    try {
-      const response = await fetch('http://localhost:5000/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) throw new Error('Backend offline fallback');
-      setFormStatus({ submitting: false, submitted: true, error: null });
-    } catch {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      setFormStatus({ submitting: false, submitted: true, error: null });
-    }
+    fetch('http://localhost:5000/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
   };
 
   const filteredPortfolio =

@@ -12,10 +12,10 @@ import { DynamicIcon } from './Icons';
 const CYCLE_MS = 3800;
 
 const PILLAR_HIGHLIGHTS = [
-  'Private & Encrypted',
-  '98+ Core Web Vitals',
-  'Native CRM & API Sync',
-  'Ongoing Optimization',
+  'Business-Goal Driven',
+  'Human-in-the-Loop',
+  'CRM · WhatsApp · n8n',
+  'Privacy & Governance',
 ];
 
 export default function WhyChooseUsSection() {
@@ -95,7 +95,7 @@ export default function WhyChooseUsSection() {
               </h2>
 
               <p className="text-sm sm:text-[15.5px] text-[#CBD5E1] leading-relaxed">
-                We don&apos;t plug in bloated templates. We engineer bespoke AI agents, full-stack platforms, and technical SEO infrastructure built for measurable business advantage.
+                AI solutions shaped around your business goals — not tool-first sales pitches. We build reliable agents, voice assistants, and workflows with human oversight wherever accuracy matters.
               </p>
             </div>
 

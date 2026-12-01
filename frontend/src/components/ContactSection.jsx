@@ -10,23 +10,57 @@ import { AGENCY_INFO, FORM_PRIMARY_SERVICES } from '../data/agencyData';
 import { SocialIcon } from './Icons';
 
 const ROTATING_WORDS = [
-  'AI Chatbot.',
-  'Autonomous Agent.',
-  'SaaS Platform.',
-  'SEO Engine.',
-  'Web Ecosystem.',
+  'AI Agent.',
+  'AI Voice Bot.',
+  'Chat Assistant.',
+  'RAG Knowledge AI.',
+  'CRM Workflow.',
 ];
 
 const SHORT_SERVICE_LABELS = {
-  'Custom AI Chatbot & Agent': 'AI Chatbot & Agent',
-  'AI-Powered Web App / SaaS': 'AI Web App / SaaS',
-  'Custom Business Website': 'Business Website',
-  'Technical & AI SEO': 'Technical & AI SEO',
-  'Full-Stack + Growth Package': 'Full-Stack + Growth',
+  'AI Agents & Workflow Automation': 'AI Agents & Workflows',
+  'AI Voice Agents': 'AI Voice Agents',
+  'AI Chatbots & Messaging': 'AI Chatbots',
+  'Custom Knowledge Assistant': 'Knowledge AI (RAG)',
+  'AI Sales & CRM Automation': 'AI Sales & GHL',
+  'AI Consulting & Training': 'AI Consulting',
+  'SEO & AI Search Visibility': 'SEO & AI Search',
+  'AI Content & Creative Studio': 'Content & Creative',
+  'Paid Ads & Performance Marketing': 'Paid Ads',
+  'Web, E-commerce & Maintenance': 'Web & E-Commerce',
 };
 
 const SERVICE_ICONS = {
-  'Custom AI Chatbot & Agent': (
+  'AI Agents & Workflow Automation': (
+    <svg
+      className="h-3.5 w-3.5 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+    </svg>
+  ),
+  'AI Voice Agents': (
+    <svg
+      className="h-3.5 w-3.5 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+    </svg>
+  ),
+  'AI Chatbots & Messaging': (
     <svg
       className="h-3.5 w-3.5 shrink-0"
       viewBox="0 0 24 24"
@@ -43,7 +77,7 @@ const SERVICE_ICONS = {
       <line x1="15" y1="14" x2="15.01" y2="14" />
     </svg>
   ),
-  'AI-Powered Web App / SaaS': (
+  'Custom Knowledge Assistant': (
     <svg
       className="h-3.5 w-3.5 shrink-0"
       viewBox="0 0 24 24"
@@ -54,12 +88,10 @@ const SERVICE_ICONS = {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <path d="M3 9h18" />
-      <path d="M9 21V9" />
+      <path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z" />
     </svg>
   ),
-  'Custom Business Website': (
+  'AI Sales & CRM Automation': (
     <svg
       className="h-3.5 w-3.5 shrink-0"
       viewBox="0 0 24 24"
@@ -71,11 +103,11 @@ const SERVICE_ICONS = {
       aria-hidden="true"
     >
       <circle cx="12" cy="12" r="10" />
-      <path d="M2 12h20" />
-      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2" />
     </svg>
   ),
-  'Technical & AI SEO': (
+  'AI Consulting & Training': (
     <svg
       className="h-3.5 w-3.5 shrink-0"
       viewBox="0 0 24 24"
@@ -86,41 +118,27 @@ const SERVICE_ICONS = {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.3-4.3" />
-    </svg>
-  ),
-  'Full-Stack + Growth Package': (
-    <svg
-      className="h-3.5 w-3.5 shrink-0"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <polyline points="9 12 11 14 15 10" />
     </svg>
   ),
 };
 
 const QUICK_PROMPTS = [
   {
+    label: '+ AI Voice Receptionist',
+    service: 'AI Voice Agents',
+    text: 'We want a 24/7 AI voice agent to answer calls after hours, qualify leads, and book appointments into our calendar and CRM.',
+  },
+  {
     label: '+ WhatsApp & Web Bot',
-    service: 'Custom AI Chatbot & Agent',
-    text: 'We want a custom 24/7 AI chatbot integrated with our website, WhatsApp, and CRM to qualify leads automatically.',
+    service: 'AI Chatbots & Messaging',
+    text: 'We want an AI chatbot across our website, WhatsApp, and Instagram to capture leads, answer FAQs, and hand off to staff cleanly.',
   },
   {
-    label: '+ Launch AI SaaS App',
-    service: 'AI-Powered Web App / SaaS',
-    text: 'We are looking to design and build a scalable custom web application with AI workflow automation.',
-  },
-  {
-    label: '+ Scale SEO & Leads',
-    service: 'Technical & AI SEO',
-    text: 'We want to improve technical SEO, Core Web Vitals, and conversion rates to grow qualified organic leads.',
+    label: '+ n8n & CRM Workflow',
+    service: 'AI Agents & Workflow Automation',
+    text: 'We want to automate onboarding, lead follow-up, and reporting workflows with n8n, GoHighLevel, and custom AI agents.',
   },
 ];
 
@@ -273,17 +291,6 @@ export default function ContactSection({
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-3"
           >
-            {/* Minimal Live Availability Tag */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#0B1F33]/12 dark:border-white/15 bg-white/90 dark:bg-[#0D2136] px-3 py-1 shadow-2xs backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <span className="font-mono text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#0B1F33] dark:text-slate-100">
-                BOOK FREE 30-MIN AI STRATEGY CALL
-              </span>
-            </div>
-
             {/* SEO-Friendly Monumental Display Heading */}
             <h2
               id="contact-section-heading"
