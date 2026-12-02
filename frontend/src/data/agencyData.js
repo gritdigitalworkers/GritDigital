@@ -27,8 +27,6 @@ export const NAV_LINKS = [
     label: 'SPDO',
     href: '#spdo',
     to: '/spdo',
-    badge: 'Soon',
-    mobileBadge: 'Coming Soon',
   },
 ];
 

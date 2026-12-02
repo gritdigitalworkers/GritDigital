@@ -1,7 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
-import { SpdoComingSoon } from '../components/spdo';
+import {
+  SpdoHeroSection,
+  SpdoSectorsSection,
+  SpdoPartnershipSection,
+  SpdoGovernanceContactSection,
+} from '../components/spdo';
 import Footer from '../components/Footer';
 
 export default function SpdoPage() {
@@ -11,7 +16,8 @@ export default function SpdoPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'SPDO — Coming Soon | Grit Digital';
+    document.title =
+      'SPDO — Shelter & Peace Development Organization | Development Sector Partner | Grit Digital';
     return () => {
       document.title = previousTitle;
     };
@@ -44,7 +50,11 @@ export default function SpdoPage() {
 
   const handleSelectServiceItem = (service) => {
     setMobileMenuOpen(false);
-    navigate('/services', { state: { scrollToServiceId: service?.id } });
+    if (service?.id) {
+      navigate('/', { state: { scrollToServiceId: service.id } });
+    } else {
+      navigate('/ai-solutions');
+    }
   };
 
   return (
@@ -59,11 +69,10 @@ export default function SpdoPage() {
       />
 
       <main className="flex-grow">
-        <SpdoComingSoon
-          onBookAudit={() =>
-            handleSelectService('Full-Stack + Growth Package')
-          }
-        />
+        <SpdoHeroSection onPartnerInquiry={handleSelectService} />
+        <SpdoSectorsSection onSelectSector={handleSelectService} />
+        <SpdoPartnershipSection />
+        <SpdoGovernanceContactSection onPartnerInquiry={handleSelectService} />
       </main>
 
       <Footer
