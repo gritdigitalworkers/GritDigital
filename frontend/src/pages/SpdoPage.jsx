@@ -17,7 +17,7 @@ export default function SpdoPage() {
   useEffect(() => {
     const previousTitle = document.title;
     document.title =
-      'SPDO — Shelter & Peace Development Organization | Development Sector Partner | Grit Digital';
+      'Grit Digital | SPDO — Shelter & Peace Development Organization';
     return () => {
       document.title = previousTitle;
     };

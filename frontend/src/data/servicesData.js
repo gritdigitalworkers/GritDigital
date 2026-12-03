@@ -1,5 +1,5 @@
 export const SERVICES_SEO_META = {
-  seoTitle: 'AI Development, Automation & Marketing | Grit Digital',
+  seoTitle: 'Grit Digital | AI Development, Automation & Marketing',
   metaDescription:
     "Explore Grit Digital's AI automation, custom AI chatbots, autonomous agents, web development, and SEO services built to streamline work and grow your brand.",
   canonicalUrl: 'https://www.gritdigitalagancy.com/services',

@@ -19,7 +19,7 @@ export default function DigitalTeamPage() {
   useEffect(() => {
     const previousTitle = document.title;
     document.title =
-      'Our Digital Team — SEO, Paid Ads, Creative & Web Development | Grit Digital';
+      'Grit Digital | Our Digital Team — SEO, Paid Ads, Creative & Web';
     return () => {
       document.title = previousTitle;
     };
