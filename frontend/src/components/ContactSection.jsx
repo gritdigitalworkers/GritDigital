@@ -162,11 +162,13 @@ export default function ContactSection({
   setFormStatus,
   handleContactSubmit,
   whatsappDirectUrl,
+  contactLinks,
 }) {
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef(null);
   const [wordIndex, setWordIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedBrief, setCopiedBrief] = useState(false);
   const [focusedField, setFocusedField] = useState(null);
 
   // Kinetic rotating word ticker in the oversized headline
@@ -198,6 +200,15 @@ export default function ContactSection({
     }
     setCopiedEmail(true);
     window.setTimeout(() => setCopiedEmail(false), 2000);
+  };
+
+  const handleCopyBrief = () => {
+    const text = contactLinks?.plainTextBrief || '';
+    if (text && navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).catch(() => { });
+    }
+    setCopiedBrief(true);
+    window.setTimeout(() => setCopiedBrief(false), 2200);
   };
 
   const handleQuickPrompt = (prompt) => {
@@ -415,19 +426,26 @@ export default function ContactSection({
                       (done, i) => (
                         <span
                           key={i}
-                          className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${done || formStatus.submitted
-                            ? 'bg-emerald-500'
-                            : i === 0
-                              ? 'bg-[#F97316]'
-                              : 'bg-[#0B1F33]/20 dark:bg-white/25'
-                            }`}
+                          className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
+                            formStatus.submitted
+                              ? formStatus.deliveryMode === 'delivered'
+                                ? 'bg-emerald-500'
+                                : 'bg-[#F97316]'
+                              : done
+                                ? 'bg-emerald-500'
+                                : i === 0
+                                  ? 'bg-[#F97316]'
+                                  : 'bg-[#0B1F33]/20 dark:bg-white/25'
+                          }`}
                         />
                       )
                     )}
                   </div>
                   <span className="font-mono text-[9.5px] font-semibold uppercase tracking-wider text-[#0B1F33] dark:text-slate-100">
                     {formStatus.submitted
-                      ? 'Sent ✓'
+                      ? formStatus.deliveryMode === 'delivered'
+                        ? 'Sent ✓'
+                        : 'Click Send in Email'
                       : completedCount === 3
                         ? 'Ready ✦'
                         : `${completedCount}/3 Done`}
@@ -437,107 +455,219 @@ export default function ContactSection({
 
               <AnimatePresence mode="wait">
                 {formStatus.submitted ? (
-                  <motion.div
-                    key="submitted-state"
-                    initial={{ opacity: 0, scale: 0.95, y: 10 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="py-8 text-center space-y-4"
-                  >
-                    <div className="relative mx-auto flex h-16 w-16 items-center justify-center">
-                      {!reducedMotion && (
-                        <motion.span
-                          aria-hidden="true"
-                          animate={{ scale: [1, 1.45], opacity: [0.45, 0] }}
-                          transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            ease: 'easeOut',
-                          }}
-                          className="absolute inset-0 rounded-full border-2 border-[#F97316]"
-                        />
-                      )}
-                      <motion.div
-                        initial={{ scale: 0.5, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{
-                          type: 'spring',
-                          stiffness: 340,
-                          damping: 20,
-                        }}
-                        className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#F97316] to-[#EA580C] text-white shadow-[0_12px_28px_-6px_rgba(249,115,22,0.55)]"
-                      >
-                        <svg
-                          className="h-7 w-7"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <motion.path
-                            d="M20 6 9 17 4 12"
-                            initial={{ pathLength: 0 }}
-                            animate={{ pathLength: 1 }}
+                  formStatus.deliveryMode === 'delivered' ? (
+                    <motion.div
+                      key="submitted-delivered"
+                      initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      className="py-8 text-center space-y-4"
+                    >
+                      <div className="relative mx-auto flex h-16 w-16 items-center justify-center">
+                        {!reducedMotion && (
+                          <motion.span
+                            aria-hidden="true"
+                            animate={{ scale: [1, 1.45], opacity: [0.45, 0] }}
                             transition={{
-                              duration: 0.45,
-                              delay: 0.2,
+                              duration: 2,
+                              repeat: Infinity,
                               ease: 'easeOut',
                             }}
+                            className="absolute inset-0 rounded-full border-2 border-emerald-500"
                           />
-                        </svg>
-                      </motion.div>
-                    </div>
+                        )}
+                        <motion.div
+                          initial={{ scale: 0.5, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={{
+                            type: 'spring',
+                            stiffness: 340,
+                            damping: 20,
+                          }}
+                          className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-[0_12px_28px_-6px_rgba(16,185,129,0.5)]"
+                        >
+                          <svg
+                            className="h-7 w-7"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <motion.path
+                              d="M20 6 9 17 4 12"
+                              initial={{ pathLength: 0 }}
+                              animate={{ pathLength: 1 }}
+                              transition={{
+                                duration: 0.45,
+                                delay: 0.2,
+                                ease: 'easeOut',
+                              }}
+                            />
+                          </svg>
+                        </motion.div>
+                      </div>
 
-                    <div className="space-y-1.5">
-                      <h4 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B1F33] dark:text-white">
-                        We’ve Got Your Brief!
-                      </h4>
-                      <p className="mx-auto max-w-md text-xs sm:text-sm text-[#173B57] dark:text-slate-300 leading-relaxed">
-                        Thank you,{' '}
-                        <strong className="text-[#0B1F33] dark:text-white">
-                          {formData.fullName || 'Partner'}
-                        </strong>
-                        . Our lead architect is reviewing your{' '}
-                        <strong className="text-[#F97316]">
-                          {formData.service}
-                        </strong>{' '}
-                        roadmap and will reply within 2 hours.
-                      </p>
-                    </div>
+                      <div className="space-y-1.5">
+                        <h4 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B1F33] dark:text-white">
+                          We’ve Received Your Brief!
+                        </h4>
+                        <p className="mx-auto max-w-md text-xs sm:text-sm text-[#173B57] dark:text-slate-300 leading-relaxed">
+                          Thank you,{' '}
+                          <strong className="text-[#0B1F33] dark:text-white">
+                            {formData.fullName || 'Partner'}
+                          </strong>
+                          . Your{' '}
+                          <strong className="text-[#F97316]">
+                            {formData.service}
+                          </strong>{' '}
+                          request has been delivered directly to our team and we will reply within 2 hours.
+                        </p>
+                      </div>
 
-                    <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2.5">
-                      <motion.a
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        href={whatsappDirectUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1F33] dark:bg-[#F97316] hover:bg-[#173B57] dark:hover:bg-[#EA580C] px-5 py-3 text-xs font-bold text-white shadow-md transition"
-                      >
-                        <SocialIcon
-                          platform="whatsapp"
-                          className="h-4 w-4 text-[#25D366] dark:text-white"
-                        />
-                        <span>Fast-Track on WhatsApp</span>
-                      </motion.a>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setFormStatus({
-                            submitting: false,
-                            submitted: false,
-                            error: null,
-                          })
-                        }
-                        className="w-full sm:w-auto rounded-full border border-[#0B1F33]/15 dark:border-white/15 bg-[#FAF7F2] dark:bg-white/[0.08] px-5 py-3 text-xs font-bold text-[#0B1F33] dark:text-white hover:bg-[#F5F0E6] dark:hover:bg-white/15 transition cursor-pointer"
-                      >
-                        Send Another Inquiry
-                      </button>
-                    </div>
-                  </motion.div>
+                      <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                        <motion.a
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          href={whatsappDirectUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1F33] dark:bg-[#F97316] hover:bg-[#173B57] dark:hover:bg-[#EA580C] px-5 py-3 text-xs font-bold text-white shadow-md transition"
+                        >
+                          <SocialIcon
+                            platform="whatsapp"
+                            className="h-4 w-4 text-[#25D366] dark:text-white"
+                          />
+                          <span>Fast-Track on WhatsApp</span>
+                        </motion.a>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFormData({
+                              fullName: '',
+                              email: '',
+                              service: formData.service,
+                              details: '',
+                            });
+                            setFormStatus({
+                              submitting: false,
+                              submitted: false,
+                              deliveryMode: null,
+                              error: null,
+                            });
+                          }}
+                          className="w-full sm:w-auto rounded-full border border-[#0B1F33]/15 dark:border-white/15 bg-[#FAF7F2] dark:bg-white/[0.08] px-5 py-3 text-xs font-bold text-[#0B1F33] dark:text-white hover:bg-[#F5F0E6] dark:hover:bg-white/15 transition cursor-pointer"
+                        >
+                          Send Another Inquiry
+                        </button>
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="submitted-email-handoff"
+                      initial={{ opacity: 0, scale: 0.96, y: 10 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                      className="py-5 text-center space-y-4"
+                    >
+                      <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#F97316]/35 bg-[#F97316]/12 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#EA580C] dark:text-[#FDBA74]">
+                        <span className="h-2 w-2 rounded-full bg-[#F97316] animate-pulse" />
+                        <span>Final Step Required</span>
+                      </div>
+
+                      <div className="space-y-2">
+                        <h4 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B1F33] dark:text-white">
+                          Please Click &ldquo;Send&rdquo; in Your Email App
+                        </h4>
+                        <p className="mx-auto max-w-md text-xs sm:text-sm text-[#173B57] dark:text-slate-300 leading-relaxed">
+                          Your email app has opened with your{' '}
+                          <strong className="text-[#F97316]">
+                            {formData.service}
+                          </strong>{' '}
+                          details pre-filled —{' '}
+                          <strong className="text-[#0B1F33] dark:text-white">
+                            pressing Send there is required so your inquiry reaches us.
+                          </strong>
+                        </p>
+                      </div>
+
+                      <div className="mx-auto max-w-md rounded-xl border border-[#F97316]/25 bg-[#FAF7F2] dark:bg-[#081523] p-3 text-left text-xs text-[#173B57] dark:text-slate-300">
+                        <p className="font-semibold text-[#0B1F33] dark:text-white">
+                          Email app didn&apos;t open automatically?
+                        </p>
+                        <p className="mt-0.5 leading-relaxed">
+                          Send your pre-filled brief in 1 click using Gmail Web or WhatsApp below — nothing you typed is lost.
+                        </p>
+                      </div>
+
+                      <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5">
+                        {contactLinks?.gmailComposeUrl && (
+                          <motion.a
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            href={contactLinks.gmailComposeUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] px-5 py-3 text-xs font-bold text-white shadow-md transition"
+                          >
+                            <span>Open in Gmail</span>
+                            <span aria-hidden="true">↗</span>
+                          </motion.a>
+                        )}
+                        {contactLinks?.mailtoUrl && (
+                          <motion.a
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            href={contactLinks.mailtoUrl}
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1F33] dark:bg-white/[0.12] hover:bg-[#173B57] dark:hover:bg-white/20 px-5 py-3 text-xs font-bold text-white shadow-sm transition"
+                          >
+                            <span>Open Email App</span>
+                          </motion.a>
+                        )}
+                        <motion.a
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          href={whatsappDirectUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/12 hover:bg-[#25D366] px-5 py-3 text-xs font-bold text-[#15803D] dark:text-[#4ADE80] hover:text-white transition"
+                        >
+                          <SocialIcon
+                            platform="whatsapp"
+                            className="h-4 w-4"
+                          />
+                          <span>Send on WhatsApp</span>
+                        </motion.a>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                        <button
+                          type="button"
+                          onClick={handleCopyBrief}
+                          className="rounded-full border border-[#0B1F33]/15 dark:border-white/15 bg-[#FAF7F2] dark:bg-white/[0.08] px-4 py-2 text-[11px] font-bold text-[#0B1F33] dark:text-white hover:border-[#F97316] transition cursor-pointer"
+                        >
+                          {copiedBrief ? 'Brief Copied ✓' : 'Copy Brief Text'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setFormStatus({
+                              submitting: false,
+                              submitted: false,
+                              deliveryMode: null,
+                              error: null,
+                            })
+                          }
+                          className="rounded-full border border-[#0B1F33]/15 dark:border-white/15 bg-white dark:bg-white/[0.04] px-4 py-2 text-[11px] font-bold text-[#173B57] dark:text-slate-200 hover:border-[#F97316] transition cursor-pointer"
+                        >
+                          ← Edit Brief
+                        </button>
+                      </div>
+                    </motion.div>
+                  )
                 ) : (
                   <motion.form
                     key="active-form"
@@ -862,7 +992,7 @@ export default function ContactSection({
 
                           <span className="relative z-10 tracking-tight">
                             {formStatus.submitting
-                              ? 'Scheduling Call...'
+                              ? 'Sending Brief...'
                               : 'Send Project Brief'}
                           </span>
 

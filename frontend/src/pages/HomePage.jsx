@@ -1,10 +1,13 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
-  AGENCY_INFO,
   PORTFOLIO_PROJECTS,
   CASE_STUDY_CATEGORIES,
 } from '../data/agencyData';
+import {
+  buildContactLinks,
+  submitContactLead,
+} from '../services/contactService';
 import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection';
 import ServicesSection from '../components/ServicesSection';
@@ -49,6 +52,7 @@ export default function HomePage({ defaultSection = null }) {
   const [formStatus, setFormStatus] = useState({
     submitting: false,
     submitted: false,
+    deliveryMode: null, // 'delivered' | 'email_handoff'
     error: null,
   });
 
@@ -177,74 +181,48 @@ export default function HomePage({ defaultSection = null }) {
     handleNavClick(null, 'contact');
   };
 
-  const buildContactEmailLinks = useCallback((data) => {
-    const service = (data?.service || 'Custom AI & Software Inquiry').trim();
-    const fullName = (data?.fullName || '').trim();
-    const email = (data?.email || '').trim();
-    const details = (data?.details || '').trim();
+  const contactLinks = buildContactLinks(formData);
 
-    const subject = `Project Brief: ${service}${fullName ? ` — ${fullName}` : ''}`;
-    const bodyLines = [
-      `Hello ${AGENCY_INFO.shortName} Team,`,
-      '',
-      'I would like to discuss a new project. Here are my submitted details:',
-      '',
-      `Focus Area: ${service}`,
-      `Full Name: ${fullName || 'N/A'}`,
-      `Work Email: ${email || 'N/A'}`,
-      '',
-      'Project Scope & Goals:',
-      details || 'N/A',
-      '',
-      'Best regards,',
-      fullName || 'Client',
-    ];
-
-    const mailtoUrl = `mailto:${AGENCY_INFO.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(bodyLines.join('\r\n'))}`;
-
-    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-      AGENCY_INFO.email
-    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-      bodyLines.join('\n')
-    )}`;
-
-    return { mailtoUrl, gmailComposeUrl };
-  }, []);
-
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
+    setFormStatus({
+      submitting: true,
+      submitted: false,
+      deliveryMode: null,
+      error: null,
+    });
 
-    const { mailtoUrl, gmailComposeUrl } = buildContactEmailLinks(formData);
-    const isMobileDevice =
-      typeof navigator !== 'undefined' &&
-      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const result = await submitContactLead(formData);
 
-    if (isMobileDevice) {
-      window.location.href = mailtoUrl;
-    } else {
-      const opened = window.open(
-        gmailComposeUrl,
-        '_blank',
-        'noopener,noreferrer'
-      );
-      if (!opened) {
-        window.location.href = gmailComposeUrl;
-      }
+    if (result.status === 'delivered') {
+      setFormStatus({
+        submitting: false,
+        submitted: true,
+        deliveryMode: 'delivered',
+        error: null,
+      });
+      return;
     }
 
-    // Optional background API log when local backend is running (non-blocking)
-    const payload = {
-      ...formData,
-      phone: 'Website Consultation CTA',
-      budget: 'Strategy Call',
-    };
-    fetch('http://localhost:5000/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }).catch(() => {});
+    // Backend not configured yet or temporarily unreachable ->
+    // trigger pre-filled email composer AND show explicit "click Send in your email" guidance
+    const links = buildContactLinks(formData);
+    const mailLink = document.createElement('a');
+    mailLink.href = links.mailtoUrl;
+    mailLink.style.display = 'none';
+    document.body.appendChild(mailLink);
+    mailLink.click();
+    document.body.removeChild(mailLink);
+
+    setFormStatus({
+      submitting: false,
+      submitted: true,
+      deliveryMode: 'email_handoff',
+      error:
+        result.reason === 'delivery_failed' || result.reason === 'network_error'
+          ? result.errorMessage
+          : null,
+    });
   };
 
   const filteredPortfolio =
@@ -252,9 +230,7 @@ export default function HomePage({ defaultSection = null }) {
       ? PORTFOLIO_PROJECTS
       : PORTFOLIO_PROJECTS.filter((p) => p.category === portfolioFilter);
 
-  const whatsappDirectUrl = `https://wa.me/${AGENCY_INFO.whatsappRaw}?text=${encodeURIComponent(
-    `Hello ${AGENCY_INFO.shortName}! I would like to book a free AI & technical strategy call regarding ${formData.service}.`
-  )}`;
+  const whatsappDirectUrl = contactLinks.whatsappBriefUrl;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F0E6] dark:bg-[#06111D] text-[#0B1F33] dark:text-slate-100 overflow-x-clip transition-colors duration-300">
@@ -307,6 +283,7 @@ export default function HomePage({ defaultSection = null }) {
           setFormStatus={setFormStatus}
           handleContactSubmit={handleContactSubmit}
           whatsappDirectUrl={whatsappDirectUrl}
+          contactLinks={contactLinks}
         />
       </main>
 
