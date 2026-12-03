@@ -7,12 +7,17 @@ export function BrandLogo({ className = '', darkText = false }) {
   return (
     <div className={`inline-flex items-center select-none group ${className}`}>
       <img
-        src={useDarkTextLogo ? '/logo-dark-text.png' : '/logo-transparent.png'}
+        src={useDarkTextLogo ? '/logo-dark-text.webp' : '/logo-transparent.webp'}
         alt="Grit Digital"
+        width="180"
+        height="70"
+        decoding="async"
         className="h-9 sm:h-11 w-auto max-w-[170px] sm:max-w-[205px] object-contain transition-transform duration-300 group-hover:scale-105"
         onError={(e) => {
           e.currentTarget.onerror = null;
-          e.currentTarget.src = '/logo-transparent.png';
+          e.currentTarget.src = useDarkTextLogo
+            ? '/logo-dark-text.png'
+            : '/logo-transparent.png';
         }}
       />
     </div>

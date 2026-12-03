@@ -23,6 +23,9 @@ function PortraitVisual({
         src={member.image}
         alt={`${member.name} — ${member.role}`}
         loading="lazy"
+        decoding="async"
+        width="400"
+        height="450"
         onError={() => setFailedSrc(member.image)}
         style={{ objectPosition: member.objectPosition || '50% 18%' }}
         className={`h-full w-full object-cover ${imgClassName} ${className}`}

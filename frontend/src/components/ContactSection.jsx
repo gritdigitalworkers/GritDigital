@@ -149,10 +149,10 @@ const STRATEGY_CALL_PERKS = [
 ];
 
 const TEAM_AVATARS = [
-  { src: '/team/muntazir.jpg', alt: 'Muntazir Mehdi — Founder & Lead AI Architect' },
-  { src: '/team/mudasir.jpg', alt: 'Mudasir — Senior Full-Stack Engineer' },
-  { src: '/team/member-03.jpg', alt: 'Muhammad Ahmad — Project Manager' },
-  { src: '/team/member-04.jpg', alt: 'Muhammad Jawad — AI Automation Engineer' },
+  { src: '/team/muntazir.webp', alt: 'Muntazir Mehdi — Founder & Lead AI Architect' },
+  { src: '/team/mudasir.webp', alt: 'Mudasir — Senior Full-Stack Engineer' },
+  { src: '/team/member-03.webp', alt: 'Muhammad Ahmad — Project Manager' },
+  { src: '/team/member-04.webp', alt: 'Muhammad Jawad — AI Automation Engineer' },
 ];
 
 export default function ContactSection({
